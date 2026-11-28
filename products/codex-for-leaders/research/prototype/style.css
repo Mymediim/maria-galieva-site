@@ -293,6 +293,19 @@ dialog {
   border-radius: var(--panel-radius, 12px);
 }
 
-.application-consent{display:block;font-size:.875rem;line-height:1.5;margin:18px 0 8px}.application-consent input[type=checkbox]{display:inline-block;width:20px;height:20px;margin:0 8px 0 0;vertical-align:middle}.application-consent a{color:inherit;text-decoration:underline}
+/* Consistent field rhythm and a separate, compact consent/action group. */
+#question-form{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#question-form>label:not(.application-consent){margin:0 0 8px;font-size:14px;line-height:1.5;font-weight:500}
+#question-form>input:not([type=hidden]),#question-form>select,#question-form>textarea{box-sizing:border-box;width:100%;min-width:0;margin:0 0 24px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--button-radius,6px);background:var(--light);color:var(--ink);font:inherit;line-height:1.5}
+#question-form>input:not([type=hidden]),#question-form>select{min-height:54px}
+#question-form>textarea{min-height:128px;margin-bottom:20px;resize:vertical}
+#question-form>textarea::placeholder{color:var(--muted);opacity:1}
+#question-form>input:focus-visible,#question-form>select:focus-visible,#question-form>textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px;background:#fff}
+#question-form>.application-consent{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:12px;margin:0 0 24px;font-size:14px;line-height:1.6;color:var(--muted);cursor:pointer}
+#question-form .application-consent input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;padding:0;accent-color:var(--ink);cursor:pointer}
+.application-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#question-form>.button{align-self:flex-start;min-height:54px;padding:15px 24px;justify-content:center;border-radius:var(--button-radius,6px)}
+#question-form>#application-status{margin:16px 0 0}
+@media(max-width:700px){#question-form>.button{align-self:stretch;width:100%}}
 
 em,.lesson-number,.contact-link{color:#a95612}
