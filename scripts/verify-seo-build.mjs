@@ -50,7 +50,7 @@ assert.match(home, /<meta name="twitter:image"/);
 if (mode === 'open') {
   assert.equal(metaRobots(home), 'index, follow');
   assert.match(robots, /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/maria-galieva\.ru\/sitemap\.xml\n$/);
-  assert.equal(urlCount(sitemap), 11);
+  assert.equal(urlCount(sitemap), 12);
   assert.equal(metaRobots(casePage), 'index, follow');
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/cases\/avtomatizaciya-rabochego-mesta-myasnika\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/<\/loc>/);
@@ -145,5 +145,14 @@ assert.ok(automation.includes('Процесс до') && automation.includes('П�
 assert.ok(!automation.includes('class="au-transform-arrow"'));
 assert.ok(automation.includes('<meta name="robots" content="'+(mode==='open'?'index, follow':'noindex, nofollow')+'"'));
 
-assert.equal((home.match(/class="offer tz-service-offer"/g)||[]).length,2);
+assert.equal((home.match(/class="offer tz-service-offer"/g)||[]).length,3);
 assert.ok(!home.includes("Обсудить стоимость на бесплатной встрече"));
+
+const mvp = await read('uslugi/razrabotka-mvp/index.html');
+assert.equal(metaRobots(mvp), mode === 'open' ? 'index, follow' : 'noindex, nofollow');
+assert.equal(canonical(mvp), 'https://maria-galieva.ru/uslugi/razrabotka-mvp/');
+assert.equal((mvp.match(/<h1\b/g)||[]).length,1);
+assert.ok(mvp.includes('"@type":"Service"') && mvp.includes('"@type":"BreadcrumbList"'));
+assert.ok(home.includes('href="/uslugi/razrabotka-mvp/">Подробнее</a>'));
+assert.equal(sitemap.includes('/uslugi/razrabotka-mvp/'),mode==='open');
+assert.equal((mvp.match(/<form\b/g)||[]).length,1);

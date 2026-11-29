@@ -1,0 +1,194 @@
+---
+import CaseSiteChrome from '../../components/CaseSiteChrome.astro';
+import CookieConsent from '../../components/CookieConsent.astro';
+import source from '../../../prototype-desktop.html?raw';
+import desktop from '../../../desktop-design.css?raw';
+import '../../styles/button-shape.css';
+import '../../styles/tz-service.css';
+import '../../styles/mvp-service.css';
+const title = 'Разработка MVP приложений и сервисов — Мария Галиева';
+const description = 'Помогу спроектировать и запустить работающую версию приложения или сервиса. Быстрая сборка на вайбкоде или реализация с вашей командой и IT Production.';
+const canonical = 'https://maria-galieva.ru/uslugi/razrabotka-mvp/';
+const schema = {'@context':'https://schema.org','@graph':[{'@type':'Service',name:'Разработка MVP приложений и сервисов',description,url:canonical,provider:{'@type':'Person',name:'Мария Галиева',url:'https://maria-galieva.ru/'}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Главная',item:'https://maria-galieva.ru/'},{'@type':'ListItem',position:2,name:'Разработка MVP',item:canonical}]}]};
+const base = source.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
+const galleryStyles = `@scope (.tz-cases) { ${base.replaceAll(':root', ':scope')} ${desktop.replaceAll(':root', ':scope')} .reveal {opacity:1;transform:none} }`;
+const cases = [
+ {id:'banana-traders',tab:'Требования к сервису',name:'Banana Traders',image:'/cases/banana-traders/cover.webp',url:'/cases/banana-traders/',heading:'Описала логику аналитического сервиса',text:'Уточнила правила расчётов и обновления данных. Оформила ТЗ, по которому команда реализовала сервис.',before:'Графики без описанных правил расчётов',after:'Требования к расчётам, вводу данных и работе администратора'},
+ {id:'locapp',tab:'Состав рабочей версии',name:'LocApp',image:'/cases/locapp/cover.jpg',url:'/cases/locapp-pervaya-versiya-prilozheniya/',heading:'Помогла определить, что войдёт в приложение',text:'Выбрала основные сценарии и функции рабочей версии. Согласовала логику, дизайн и требования с учётом бюджета.',before:'Много идей без чётких границ продукта',after:'Согласованный состав рабочей версии и требования для разработки'},
+ {id:'myasorubka',tab:'Рабочий процесс',name:'Мясорубка',image:'/cases/myasorubka/case-cover-v2.webp',url:'/cases/avtomatizaciya-rabochego-mesta-myasnika/',heading:'Перенесла ввод данных на рабочее место мясника',text:'Нашла причину расхождений в учёте. Спроектировала ввод данных мясником сразу после разруба.',before:'Записи на бумаге и вечерний перенос в CRM',after:'Ввод данных мясником сразу после разруба'},
+ {id:'hmb-bank',tab:'Сайт банка',name:'ХМБ Банк',image:'/cases/hmb-bank/cover.webp',url:'/cases/hmb-bank/',heading:'Собрала требования к обновлению сайта',text:'Структурировала материалы и концепцию сайта. Организовала согласование с руководителями банка.',before:'Разрозненные материалы и требования',after:'Единая концепция и согласованный состав сайта'},
+ {id:'tactus',tab:'Соцсеть',name:'Tactus',image:'/cases/tactus/hero.webp',url:'/cases/tactus/',heading:'Доработала сценарии до разработки',text:'Нашла пробелы в готовых экранах. Вместе с командой уточнила логику и объём под бюджет гранта.',before:'Макеты с незавершёнными сценариями',after:'Уточнённая логика и состав работ'},
+ {id:'artball',tab:'Обучение',name:'Artball',image:'/cases/artball/cover.jpg',url:'/cases/artball/',heading:'Перевела методику в задачи для команды',text:'Помогла тренеру определить состав приложения и описать работу экранов в рамках бюджета.',before:'Видео упражнений и идея приложения',after:'Сценарии занятий и задачи для исполнителей'},
+ {id:'ommt',tab:'Сообщество',name:'OMMT Club',image:'/cases/ommt/cover.webp',url:'/cases/ommt/',heading:'Выбрала функции для запуска',text:'Участвовала в проработке аудитории, монетизации и состава приложения с учётом бюджета.',before:'Замысел шире доступного бюджета',after:'Согласованная базовая версия'}
+];
+
+const caseCopy = {"tactus": {"heading": "Tactus: MVP в рамках гранта", "text": "У основателей были макеты, но часть необходимых сценариев не попала в оценку. Я помогла доработать логику, пересмотреть объём и организовала работу команды IT Production. Основные работы заняли 5 недель; согласованную версию реализовали без дополнительного финансирования."}, "locapp": {"heading": "LocApp: выбрать функции для запуска", "text": "Идея объединяла несколько аудиторий и сложные механики. Я помогла определить основные сценарии, отложить выплаты авторам и связать требования с дизайном и разработкой. Команда IT Production создала приложение, которое выпустили в публичный доступ."}, "artball": {"heading": "Artball: превратить методику в приложение", "text": "Тренер хотел дать детям возможность заниматься дома, но не знал, как собрать продукт. Я перевела методику в задачи для команды, помогла выбрать решения под бюджет и сопровождала реализацию. Команда IT Production создала приложение за 2 месяца."}, "banana-traders": {"heading": "Banana Traders: запустить сервис с подпиской", "text": "После незавершённой разработки клиенту нужно было заново определить работу продукта. Я уточнила правила расчётов, подготовила ТЗ, предложила корпоративный тариф и вела работу команды IT Production до запуска приложения."}};
+const selectedCases = ['tactus','locapp','artball','banana-traders'];
+const mvpCases = selectedCases.map(id => ({...cases.find(c => c.id === id)!, ...caseCopy[id as keyof typeof caseCopy]}));
+
+
+const content = {
+  "2": [
+    {
+      "heading": "Есть идея без готового ТЗ",
+      "body": "<p>Нужно определить, кто будет пользоваться продуктом и что должно работать на старте.</p>"
+    },
+    {
+      "heading": "Смета превышает бюджет",
+      "body": "<p>Хочется сохранить ценность идеи и понять, какие функции можно отложить.</p>"
+    },
+    {
+      "heading": "Есть макеты, но нет целого сценария",
+      "body": "<p>Экраны готовы, а действия пользователей, расчёты или источники данных ещё не продуманы.</p>"
+    },
+    {
+      "heading": "Проверяете новое направление",
+      "body": "<p>Хотите превратить методику, контент или данные в сервис и дать его первым пользователям.</p>"
+    }
+  ],
+  "3": [
+    {
+      "heading": "После проектирования",
+      "body": "<ul><li>Состав рабочей версии и список отложенных функций.</li><li>Сценарии, роли и правила работы продукта.</li><li>Схемы экранов; кликабельный прототип — по задаче.</li><li>Требования для оценки разработки.</li></ul>"
+    },
+    {
+      "heading": "После реализации",
+      "body": "<ul><li>Работающее приложение или сервис с выбранными функциями.</li><li>Проверенные основные действия пользователя.</li><li>Материалы и доступы для использования продукта в согласованной среде.</li></ul>"
+    }
+  ],
+  "5": [
+    {
+      "heading": "Этап 1. Проектирование MVP",
+      "body": "<p><strong>От 75 000 ₽</strong></p><ul><li>Погружение в бизнес-идею и формирование продукта.</li><li>Выбор и приоритизация функций, сокращение лишнего.</li><li>Проверка согласованности сценариев и утверждение состава MVP.</li><li>Схемы экранов и технические требования.</li></ul><a class=\"tz-button\" href=\"#case-request\">Обсудить проектирование</a>"
+    },
+    {
+      "heading": "Этап 2. Разработка MVP на вайбкоде",
+      "body": "<p><small class=\"mvp-price-label\">Ориентировочно</small><strong>150 000–300 000 ₽</strong></p><p><strong>20–30 раб. ч</strong></p><ul><li>Разработка приложения или веб-сервиса с помощью ИИ.</li><li>Настройка и проверка рабочих сценариев.</li><li>Публикация продукта и передача доступов и наработок.</li></ul><p>Результат — запуск MVP для выхода на рынок и тестирования с пользователями.</p><a class=\"tz-button\" href=\"#case-request\">Обсудить разработку MVP</a>"
+    }
+  ],
+  "6": [
+    {
+      "heading": "1. Обсуждаем задачу",
+      "body": "<p>Изучаем ваши материалы, цель запуска и ограничения. Согласуем объём проектирования.</p>"
+    },
+    {
+      "heading": "2. Прорабатываем сценарий",
+      "body": "<p>Уточняем действия пользователя и данные. Обсуждаем схемы экранов и выбираем функции для проверки гипотезы.</p>"
+    },
+    {
+      "heading": "3. Согласуем реализацию",
+      "body": "<p>Выбираем вайбкодинг или командную разработку. Фиксируем состав работ, исполнителей, бюджет и сроки.</p>"
+    },
+    {
+      "heading": "4. Проверяем промежуточные версии",
+      "body": "<p>Показываем, что готово. Я отвечаю на вопросы по логике продукта и согласовываю изменения с вами.</p>"
+    },
+    {
+      "heading": "5. Готовим к использованию",
+      "body": "<p>Тестируем согласованные сценарии, исправляем ошибки, размещаем продукт и передаём материалы.</p>"
+    },
+    {
+      "heading": "6. Планируем первые тесты",
+      "body": "<p>Определяем, у кого собирать обратную связь и какие результаты помогут решить, что делать дальше.</p>"
+    }
+  ],
+  "7": [
+    {
+      "heading": "Разработка ТЗ и проектирование",
+      "body": "<p>Если нужны только требования для вашей команды.</p><a class=\"tz-button\" href=\"/uslugi/razrabotka-tz/\">Подробнее об услуге</a>"
+    },
+    {
+      "heading": "Аудит и автоматизация бизнес-процессов",
+      "body": "<p>Если задача начинается с ручных операций и передачи данных между сотрудниками.</p><a class=\"tz-button\" href=\"/uslugi/avtomatizaciya-biznes-processov/\">Подробнее об услуге</a>"
+    }
+  ],
+  "8": [
+    {
+      "heading": "Вы — идея и решения",
+      "body": "<p>Делитесь знаниями о бизнесе и пользователях, предоставляете материалы и утверждаете состав продукта.</p>"
+    },
+    {
+      "heading": "Я — продукт и запуск",
+      "body": "<p>Проектирую сценарии, формирую требования и собираю простой MVP на вайбкоде. Проверяю результат и готовлю его к использованию.</p>"
+    },
+    {
+      "heading": "Команда — альтернативная реализация",
+      "body": "<p>Если проект требует специалистов, разработку выполняет ваша команда или IT Production. Я веду продуктовые вопросы и координирую работу.</p>"
+    }
+  ],
+  "10": [
+    {
+      "heading": "Чем кликабельный прототип отличается от работающего продукта?",
+      "body": "<p>Прототип позволяет пройти по экранам и проверить, понятен ли сценарий. В работающей версии действия выполняются: например, пользователь создаёт запись, получает расчёт или открывает контент. Нужный формат определяем по тому, какую гипотезу вы хотите проверить.</p>"
+    },
+    {
+      "heading": "Можно ли прийти только с идеей?",
+      "body": "<p>Да. Начнём с проектирования: разберём задачу, выберем функции и подготовим основу для оценки разработки. Готовое ТЗ для 1-й встречи не требуется.</p>"
+    },
+    {
+      "heading": "Что такое вайбкодинг в этой услуге?",
+      "body": "<p>Это сборка продукта с помощью ИИ-инструментов. Я задаю требования, уточняю решения и проверяю результат. Возможность быстрой сборки оцениваем по логике продукта, интеграциям и условиям использования.</p>"
+    },
+    {
+      "heading": "Любой MVP можно собрать за 20–30 часов?",
+      "body": "<p>Это предварительный ориентир для простого приложения или сервиса на вайбкоде. Объём уточняем после проектирования. Сложные роли, интеграции, расчёты и дополнительные сценарии могут потребовать другого подхода и команды.</p>"
+    },
+    {
+      "heading": "150 000–300 000 ₽ — окончательная цена?",
+      "body": "<p>Это ориентировочная стоимость разработки простого приложения или веб-сервиса на вайбкоде за 20–30 раб. ч. Проектирование — отдельный этап от 75 000 ₽.</p>"
+    },
+    {
+      "heading": "Можно ли продолжить с другой командой после проектирования?",
+      "body": "<p>Да. Подготовленные материалы можно передать вашим исполнителям. Если понадобится, помогу пояснить требования и обсудить оценку реализации.</p>"
+    },
+    {
+      "heading": "Входят ли оплата, интеграции и публикация в магазинах приложений?",
+      "body": "<p>Их включаем в оценку, если они нужны для согласованного сценария. Во время проектирования определяем, что необходимо на старте и какие подключения можно отложить.</p>"
+    },
+    {
+      "heading": "Что передаётся после реализации?",
+      "body": "<p>Состав передачи согласуем до начала разработки: исходники и проектные материалы, доступы, инструкции по использованию и размещению. Если используем сторонние платформы, заранее определим условия доступа и расходы на их работу.</p>"
+    },
+    {
+      "heading": "Как проверить гипотезу после запуска?",
+      "body": "<p>Ещё при проектировании определим, какое действие или обратная связь помогут принять решение. Для тестирования потребуется выбранная группа пользователей. Привлечение аудитории, настройку аналитики и сопровождение тестов обсуждаем отдельно.</p>"
+    },
+    {
+      "heading": "Что будет после первых тестов?",
+      "body": "<p>Соберём замечания и определим приоритеты: исправить сценарий, добавить функции или изменить подход. Дальнейшие доработки и поддержка согласуются отдельным этапом.</p>"
+    }
+  ]
+};
+---
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content={import.meta.env.PUBLIC_SITE_INDEXING === 'true' ? 'index, follow' : 'noindex, nofollow'}/><link rel="canonical" href={canonical}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content="https://maria-galieva.ru/maria-social-1200x630.webp"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><meta name="twitter:image" content="https://maria-galieva.ru/maria-social-1200x630.webp"/><script type="application/ld+json" set:html={JSON.stringify(schema)}/><style is:global set:html={galleryStyles}/></head>
+<body class="tz-page mvp-page"><a class="tz-skip" href="#main">К содержанию</a><CaseSiteChrome part="header" application/>
+<main id="main" class="tz-main">
+<section class="tz-wrap tz-hero"><div><h1>Разработка MVP <em>приложений и сервисов</em></h1><p class="tz-hero-subtitle">Помогу создать работающую версию продукта для тестирования с пользователями и проверки гипотез. Начнём с проектирования, затем перейдём к быстрой сборке на вайбкоде или разработке с командой.</p><a class="tz-button" href="#case-request">Обсудить свой проект</a></div>
+<div class="mvp-art" aria-hidden="true"><div class="mvp-art-top"><i></i><i></i><i></i><span>Первая версия продукта</span></div><div class="mvp-art-body"><div class="mvp-art-nav"><b></b><i></i><i></i><i></i></div><div class="mvp-art-screen"><span class="mvp-art-label">Основной сценарий</span><div class="mvp-art-lines"><i></i><i></i></div><div class="mvp-art-cards"><div></div><div></div></div><div class="mvp-art-action">Проверить идею</div></div></div><div class="mvp-art-bottom"><span class="mvp-dot"></span>Рабочая версия для первых тестов</div></div></section>
+<section class="tz-section tz-soft"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">01 / Задачи</span><h2>С чем можно прийти</h2></div><div class="tz-grid tz-situations">{content[2].map(x=><article><h3>{x.heading}</h3><div set:html={x.body}/></article>)}</div></div></section>
+<section class="tz-section" id="result"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">02 / Результат</span><h2>Что вы получите на каждом этапе</h2></div><div class="mvp-stages">{content[3].map((x,i)=><article><span class="mvp-stage-number">Этап {i+1}</span><h3>{x.heading}</h3><div set:html={x.body}/></article>)}</div></div></section>
+<section class="tz-section tz-soft" id="cases"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">03 / Практика</span><h2>Решения из моих проектов</h2></div><div class="tz-cases"><div class="case-gallery" data-case-gallery><div class="case-gallery-nav" hidden><div class="case-gallery-picker" role="group" aria-label="Выбрать кейс"></div><div class="case-gallery-controls"><button type="button" data-case-prev aria-label="Предыдущий кейс" aria-controls="tz-cases">←</button><span data-case-count aria-live="polite">1 / {mvpCases.length}</span><button type="button" data-case-next aria-label="Следующий кейс" aria-controls="tz-cases">→</button></div></div><div id="tz-cases" class="case-gallery-rail" role="region" aria-label="Кейсы разработки MVP" tabindex="0">{mvpCases.map(c=><article class="myasorubka-teaser" data-case-title={c.tab} aria-labelledby={'case-'+c.id}><div class="myasorubka-teaser-visual"><span class="myasorubka-teaser-label">{c.name} / {c.tab}</span><figure><img src={c.image} alt={c.name+': интерфейс продукта'} width="1440" height="990" loading="lazy"/></figure><div class="myasorubka-teaser-shift"><span>Было<strong>{c.before}</strong></span><span>Стало<strong>{c.after}</strong></span></div></div><div class="myasorubka-teaser-copy"><span class="case-kicker">{c.name}</span><h3 id={'case-'+c.id}>{c.heading}</h3><p>{c.text}</p><a class="button tz-button myasorubka-teaser-link" href={c.url} data-analytics-event="case_click" data-analytics-placement="mvp_service" data-analytics-case-name={c.id}>Читать кейс</a></div></article>)}</div></div></div></div></section>
+<section class="tz-section" id="pricing"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">04 / Стоимость</span><h2>2 этапа: проектирование и разработка</h2></div><div class="mvp-pricing">{content[5].map((x,i)=><article class:list={['tz-package',{'tz-package-dark':i===1}]}><span class="tz-kicker">{i===0?'Этап 1 / Проектирование':'Этап 2 / Разработка'}</span><h3>{x.heading.replace(/^Этап [12]\. /,'')}</h3><div class="mvp-package-copy" set:html={x.body}/></article>)}</div></div></section>
+<section class="tz-section tz-navy" id="process"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">05 / Процесс</span><h2>Как проходит работа</h2></div><ol class="tz-steps mvp-steps">{content[6].map((x,i)=><li><span>0{i+1}</span><div><h3>{x.heading.replace(/^\d+\. /,'')}</h3><div set:html={x.body}/></div></li>)}</ol></div></section>
+<section class="tz-section"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">06 / Другие задачи</span><h2>Другие услуги</h2></div><div class="tz-grid tz-next">{content[7].map(x=><article><h3>{x.heading}</h3><div set:html={x.body}/></article>)}</div></div></section>
+<section class="tz-section tz-soft"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">Мария Галиева / Продуктовый консультант</span><h2>Как распределим ответственность</h2></div><div class="tz-grid tz-extras">{content[8].map(x=><article><h3>{x.heading}</h3><div set:html={x.body}/></article>)}</div></div></section>
+<div id="contacts"></div><section class="case-callback" id="case-request" aria-labelledby="case-request-title">
+  <div class="case-callback-inner">
+  <div class="case-callback-copy">
+    <h2 id="case-request-title" class="case-callback-headline">Обсудим <span>запуск вашего продукта</span></h2>
+    <p class="case-callback-consultation">Бесплатная первичная консультация</p>
+    <ul class="case-callback-benefits"><li>Обсудим идею и материалы, которые уже есть.</li><li>Определим, что нужно проработать перед реализацией.</li><li>Наметим следующий шаг с учётом бюджета.</li></ul>
+  </div>
+  <form class="case-callback-form" data-case-callback>
+    <label for="case-request-contact">Контакт для связи<span class="case-callback-contact-hint" id="case-contact-hint">Телефон, почта, соцсеть или другой контакт</span><input id="case-request-contact" name="contact" type="text" aria-describedby="case-contact-hint" maxlength="400" required /></label>
+    <label for="case-request-comment">С чем нужна помощь?<textarea id="case-request-comment" name="comment" rows="3" maxlength="2000" placeholder="Расскажите о вашей задаче"></textarea></label>
+    <label class="case-callback-consent"><input type="checkbox" name="privacy_consent" value="1" required /><span>Даю <a href="/personal-data-consent/" target="_blank" rel="noopener noreferrer">согласие на обработку данных заявки</a> для ответа на мой запрос.</span></label>
+    <button class="tz-button" type="submit">Оставить заявку</button>
+    <p class="case-callback-status" role="status" aria-live="polite" hidden></p>
+    <a class="case-callback-alternative" href="https://t.me/Mediim" target="_blank" rel="noopener noreferrer" aria-label="Написать Марии в Telegram" title="Написать в Telegram"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M21.4 3.2 2.8 10.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.5c.2.6.1.8.8.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.3 1.7-.8l3.1-14.8c.3-1.4-.5-2-1.5-1.8ZM8.2 13.2l10.8-6.8c.5-.3.9-.1.5.2l-8.9 8-.3 3.3-2.1-4.7Z"/></svg></a>
+  </form>
+</div>
+</section>
+<section class="tz-section" id="faq"><div class="tz-wrap tz-faq"><div class="tz-section-head"><span class="tz-kicker">08 / Вопросы</span><h2>Что важно знать до начала</h2></div>{content[10].map(x=><details><summary>{x.heading}<span aria-hidden="true">+</span></summary><div set:html={x.body}/></details>)}</div></section>
+</main><CaseSiteChrome part="footer" compactFooter/><CookieConsent/>
+<script>import '../../scripts/cases-carousel'; import { bindCaseCallback } from '../../scripts/case-callback.mjs'; document.querySelectorAll<HTMLFormElement>('[data-case-callback]').forEach(bindCaseCallback);</script></body></html>
