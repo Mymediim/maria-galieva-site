@@ -4,7 +4,7 @@ import { getContentLastmod } from '../lib/sitemap-lastmod.mjs';
 export const GET: APIRoute = () => {
   const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? '').replace(/\/$/, '');
   const allowIndexing = import.meta.env.PUBLIC_SITE_INDEXING === 'true' && Boolean(siteUrl);
-  const paths = allowIndexing ? ['/', '/cases/avtomatizaciya-rabochego-mesta-myasnika/', '/cases/locapp-pervaya-versiya-prilozheniya/', '/uslugi/codex-dlya-rukovoditeley/', '/cases/hmb-bank/', '/cases/banana-traders/', '/cases/tactus/', '/cases/ommt/', '/cases/artball/'] : [];
+  const paths = allowIndexing ? ['/', '/cases/avtomatizaciya-rabochego-mesta-myasnika/', '/cases/locapp-pervaya-versiya-prilozheniya/', '/uslugi/codex-dlya-rukovoditeley/', '/cases/hmb-bank/', '/cases/banana-traders/', '/cases/tactus/', '/cases/ommt/', '/cases/artball/', '/uslugi/razrabotka-tz/'] : [];
   const contentSources: Record<string, string[]> = {
     '/': ['src/pages/index.astro', 'prototype-desktop.html', 'src/components/CaseCallback.astro'],
     '/cases/avtomatizaciya-rabochego-mesta-myasnika/': ['src/pages/cases/avtomatizaciya-rabochego-mesta-myasnika.astro', 'src/components/CaseCallback.astro'],
@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
   contentSources['/cases/tactus/'] = ['src/pages/cases/tactus.astro', 'src/components/CaseCallback.astro'];
   contentSources['/cases/ommt/'] = ['src/pages/cases/ommt.astro', 'src/components/CaseCallback.astro'];
   contentSources['/cases/artball/'] = ['src/pages/cases/artball.astro', 'src/components/CaseCallback.astro'];
+  contentSources['/uslugi/razrabotka-tz/'] = ['src/pages/uslugi/razrabotka-tz.astro', 'src/styles/tz-service.css'];
   const urls = paths.map((path) => {
     const lastmod = getContentLastmod(contentSources[path]);
     return `<url><loc>${siteUrl}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;

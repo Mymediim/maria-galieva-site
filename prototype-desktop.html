@@ -245,7 +245,10 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal-enabled .reveal { opacity: 1; transform: none; }
     }
-  </style>
+
+/* Linked service card: one semantic link covers the entire card. */
+.tz-service-offer{position:relative}.tz-service-details{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;margin-top:auto;padding:13px 21px;min-height:46px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;color:inherit}.tz-service-details::after{content:"";position:absolute;inset:0;border-radius:inherit}.tz-service-offer:hover{border-color:#b9cbd8}.tz-service-offer:hover .tz-service-details{background:#102a43;border-color:#102a43;color:#fff}.tz-service-offer:has(.tz-service-details:focus-visible){outline:3px solid #de7d24;outline-offset:4px}.tz-service-details:focus-visible{outline:none}
+</style>
   <link rel="stylesheet" href="src/styles/button-shape.css">
   <link rel="stylesheet" href="desktop-design.css">
 </head>
@@ -459,7 +462,7 @@
       <div class="wrap">
         <div class="section-head reveal"><span class="eyebrow">06 / Услуги</span><h2 id="formats-title">Услуги</h2></div>
         <div class="offers reveal">
-          <article class="offer"><div class="offer-top"><span class="number">01 / Сайт</span><span class="price">от 30 000 ₽</span></div><h3>Проектирование многостраничного сайта</h3><p>Для нового сайта или переосмысления существующего. После 2 созвонов, знакомства с продуктом и экспресс-анализа ниши и конкурентов вы получите текстовый план: состав страниц, блоки внутри них, примерное содержание, места для карточек, кейсов, видео и кнопок. Его можно передать дизайнеру или разработчику.</p><p class="boundary">Не входят: полные тексты, графические макеты и разработка.</p></article>
+          <article class="offer tz-service-offer"><div class="offer-top"><span class="number">01 / Проектирование</span><span class="price">от 50 000 ₽</span></div><h3>Разработка ТЗ и проектирование</h3><p>Для сайтов, веб-сервисов и мобильных приложений. Подготовлю сценарии, схемы процессов или простые прототипы экранов и техническое задание для команды.</p><a class="tz-service-details" href="/uslugi/razrabotka-tz/">Подробнее</a></article>
           <article class="offer"><div class="offer-top"><span class="number">02 / Приложение</span><span class="price">от 75 000 ₽</span></div><h3>Проектирование мобильного приложения</h3><p>Для идеи, где нужно определить основные действия пользователя и состав первой версии. В зависимости от задачи подготовлю путь пользователя, перечень ключевых функций, описание экранов и, если нужно, черновые макеты. Точный состав исследования, результат и стоимость согласуем до начала работы.</p><p class="boundary">Разработка приложения оценивается отдельно.</p></article>
           <article class="offer"><div class="offer-top"><span class="number">03 / Процесс</span><span class="price">от 75 000 ₽</span></div><h3>Автоматизация<br>бизнес-процесса</h3><p>Для процесса, в котором ошибки, зависимость от людей или недостаток данных мешают управлять результатом. Вы получите схему и описание текущей работы, 2–3 способа её изменить, предварительную оценку затрат и отдачи, последовательность внедрения и ориентировочную смету пробной версии, если она нужна.</p><p class="boundary">Границы процесса согласуем до старта. Само внедрение — отдельный этап.</p></article>
           <article class="offer"><div class="offer-top"><span class="number">04 / Консультации</span><span class="price">5 000 ₽ / час</span></div><h3>Индивидуальные консультации</h3><p>Если нужно экспертное мнение, оценка или разбор конкретного вопроса по продукту, можно выбрать платную консультацию без покупки полного пакета услуг. Вопрос и ожидаемый результат согласуем заранее. Такой разбор также можно провести отдельно в ходе работы над проектом.</p></article>

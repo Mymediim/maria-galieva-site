@@ -50,7 +50,7 @@ assert.match(home, /<meta name="twitter:image"/);
 if (mode === 'open') {
   assert.equal(metaRobots(home), 'index, follow');
   assert.match(robots, /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/maria-galieva\.ru\/sitemap\.xml\n$/);
-  assert.equal(urlCount(sitemap), 9);
+  assert.equal(urlCount(sitemap), 10);
   assert.equal(metaRobots(casePage), 'index, follow');
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/cases\/avtomatizaciya-rabochego-mesta-myasnika\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/<\/loc>/);
@@ -121,3 +121,19 @@ for (const slug of ['hmb-bank','banana-traders','tactus','ommt','artball']) {
 const consent = await read('personal-data-consent/index.html');
 assert.equal(metaRobots(consent), 'noindex, follow');
 for (const path of ['/privacy/', '/personal-data-consent/', '/agreement/']) assert.ok(!sitemap.includes(path));
+
+const tzPath = '/uslugi/razrabotka-tz/';
+const tzPage = await read(tzPath.slice(1) + 'index.html');
+assert.equal(canonical(tzPage), 'https://maria-galieva.ru' + tzPath);
+assert.equal(metaRobots(tzPage), mode === 'open' ? 'index, follow' : 'noindex, nofollow');
+assert.equal(sitemap.includes('<loc>https://maria-galieva.ru' + tzPath + '</loc>'), mode === 'open');
+assert.equal((tzPage.match(/<h1\b/g) ?? []).length, 1);
+assert.match(tzPage, /"@type":"Service"/);
+assert.match(tzPage, /"@type":"BreadcrumbList"/);
+assert.match(tzPage, /id="tz-form" method="post"/);
+assert.match(tzPage, /data-cookie-consent/);
+assert.match(tzPage, /от 50 000 ₽/);
+assert.match(tzPage, /от 100 000 ₽/);
+assert.match(home, /class="offer tz-service-offer"/);
+assert.match(home, /href="\/uslugi\/razrabotka-tz\/">Подробнее<\/a>/);
+assert.doesNotMatch(home, /Проектирование многостраничного сайта/);
