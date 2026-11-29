@@ -1523,78 +1523,27 @@ h1 {
   white-space: nowrap;
 }
 
-.nav-practicum span,
-.practicum-label span { color:var(--site-accent-text,#a55314); }
+.nav-practicum span { color:var(--site-accent-text,#a55314); }
 
-.practicum-band {
-  padding-block: clamp(36px, 5vw, 70px);
-  border-block: 1px solid var(--line);
+.offer.practicum-offer {
   background-color: var(--orange-100);
   background-image: linear-gradient(115deg, #fff8ef 5%, #ffebd5 34%, #ffe3c1 50%, #fff4e8 70%, #fff8ef 95%);
   background-size: 230% 100%;
   background-position: 50% 50%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .practicum-band {
-    animation: practicum-background 3s ease-in-out infinite alternate;
-  }
-}
+.practicum-offer .practicum-heading-accent { color: var(--site-accent-text, #a55314); }
+.practicum-offer .number .site-icon { margin-inline: 4px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .practicum-offer { animation: practicum-background 3s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practicum-offer { animation: none; }
+}
 @keyframes practicum-background {
   from { background-position: 0% 50%; }
   to { background-position: 100% 50%; }
-}
-
-.practicum-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-}
-
-.practicum-copy { container-type: inline-size; }
-
-.practicum-copy .practicum-label {
-  margin-bottom: 12px;
-  color: var(--navy-900);
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.practicum-label span { margin-right: 5px; }
-
-.practicum-copy h2 {
-  margin: 0 0 16px;
-  color: var(--navy-950);
-  font-size: clamp(32px, 5vw, 60px);
-  line-height: 1.05;
-  letter-spacing: -.045em;
-}
-
-.practicum-copy h2 span {
-  display: block;
-  margin-top: 5px;
-  font-size: clamp(13px, 5.1cqi, 30px);
-  line-height: 1.2;
-  letter-spacing: -.035em;
-}
-
-.practicum-copy p {
-  max-width: 65ch;
-  margin: 0;
-  font-size: 16px;
-}
-
-.practicum-price {
-  margin: 0 0 10px;
-  color: var(--navy-950);
-  font-size: 24px;
-  font-weight: 750;
-}
-
-@media (max-width: 767px) {
-  .practicum-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .hmb-teaser .myasorubka-teaser-visual{gap:clamp(14px,1.8vw,23px)}
