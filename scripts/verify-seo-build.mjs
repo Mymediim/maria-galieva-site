@@ -105,7 +105,8 @@ assert.equal((banana.match(/<h1\b/g) ?? []).length, 1);
 assert.match(banana, /"@type":"Article"/);
 assert.match(banana, /"@type":"BreadcrumbList"/);
 assert.match(banana, /data-cookie-consent/);
-assert.match(banana, /href="#contact"/);
+assert.match(banana, /class="lc-button case-project-button" href="#case-request"/);
+assert.match(banana, /id="case-request"/);
 console.log(`SEO build verification passed (${mode}).`);
 
 for (const slug of ['hmb-bank','banana-traders','tactus','ommt','artball']) {

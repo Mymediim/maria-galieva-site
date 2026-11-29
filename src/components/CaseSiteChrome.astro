@@ -10,13 +10,13 @@ interface Props {
   application?: boolean;
   compactFooter?: boolean;
 }
-const { part, application = false, compactFooter = false } = Astro.props;
+const { part, application = false } = Astro.props;
 const hasCaseCallback = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/cases/');
 const baseStyles = prototypeSource.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let markup = part === 'header'
   ? prototypeSource.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0] ?? ''
   : prototypeSource.match(/<footer class="final"[\s\S]*?<\/footer>/)?.[0] ?? '';
-if (part === 'footer' && (compactFooter || hasCaseCallback)) {
+if (part === 'footer') {
   markup = markup.replace(/<div class="footer-contact-row">[\s\S]*?(?=<div class="footer-columns">)/, '');
 }
 markup = markup.replaceAll('src="assets/', 'src="/');
@@ -26,7 +26,7 @@ if (Astro.url.pathname !== '/') {
 if (part === 'header') {
   markup = markup.replace(
     '<nav class="nav" aria-label="Разделы сайта">',
-    '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Открыть меню</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button><nav class="nav" id="site-nav" aria-label="Разделы сайта">',
+    '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Открыть меню</span><span class="menu-icon-open"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></span><span class="menu-icon-close"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></span></button><nav class="nav" id="site-nav" aria-label="Разделы сайта">',
   );
   if (application) {
     markup = markup.replace(

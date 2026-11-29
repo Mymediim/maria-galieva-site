@@ -18,7 +18,7 @@
 .bt-steps li::before { content: '0' counter(steps); position: absolute; left: 0; top: 28px; font-size: 13px; color:var(--site-accent-text,#a55314); }
 .bt-steps p { margin-top: 12px; }
 .bt-phone { width: min(100%, 190px); justify-self: center; }
-.bt-phone a { display: block; background: white; border: 7px solid #233344; border-radius: 24px; overflow: hidden; }
+.bt-phone-screen { display: block; background: white; border: 1px solid #d5dfe7; border-radius: var(--panel-radius,12px); overflow: hidden; }
 .bt-phone img { display: block; width: 100%; height: auto; }
 .bt-product { grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr); }
 .bt-results li { padding: 24px 0; border-top: 1px solid #dbe3ea; font-size: 20px; line-height: 1.55; color: #102a43; }
