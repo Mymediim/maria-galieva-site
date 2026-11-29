@@ -9,7 +9,6 @@ html:root body .case-gallery button[aria-pressed=true]{background:#e4edf4!import
 html:root body button{font-weight:700!important}
 html:root body button:disabled{cursor:not-allowed;opacity:.35}
 html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.tz-secondary,a.header-cta,a.tz-service-details,a.btn,button):focus-visible{outline:2px solid #102a43!important;outline-offset:4px}
-.tz-navy,.tz-contacts,.tz-package-dark,.au-implementation,.actions,.case-callback,.case-request,.lc-dark,.hmb-cover,.method,.final,.convergence-result,.myasorubka-teaser-visual,.tz-blueprint,.case-visual,.offers-cta,.effect-band{--site-accent-text:#f3a047}
 @media(prefers-reduced-motion:reduce){html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.tz-secondary,a.header-cta,a.tz-service-details,a.btn,button){transition:none!important}}
 
 /* Gallery navigation is a padded panel, independent of the case card. */
