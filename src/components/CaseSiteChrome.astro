@@ -11,11 +11,12 @@ interface Props {
   compactFooter?: boolean;
 }
 const { part, application = false, compactFooter = false } = Astro.props;
+const hasCaseCallback = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/cases/');
 const baseStyles = prototypeSource.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let markup = part === 'header'
   ? prototypeSource.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0] ?? ''
   : prototypeSource.match(/<footer class="final"[\s\S]*?<\/footer>/)?.[0] ?? '';
-if (part === 'footer' && compactFooter) {
+if (part === 'footer' && (compactFooter || hasCaseCallback)) {
   markup = markup.replace(/<div class="footer-contact-row">[\s\S]*?(?=<div class="footer-columns">)/, '');
 }
 markup = markup.replaceAll('src="assets/', 'src="/');
@@ -37,7 +38,7 @@ if (part === 'header') {
 const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } }`;
 ---
 {part === 'header' && <style is:global set:html={styles} />}
-{part === 'footer' && (Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/cases/')) && <CaseCallback />}
+{part === 'footer' && hasCaseCallback && <CaseCallback />}
 <div class="site-chrome" style="display: contents"><Fragment set:html={markup} /></div>
 <script>
   const header = document.querySelector('.site-chrome .site-header');

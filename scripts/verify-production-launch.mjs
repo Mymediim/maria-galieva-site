@@ -75,7 +75,7 @@ assert.match(agreement.text, /<meta name="robots" content="noindex, follow">/, '
 
 assert.match(robots.text, /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/maria-galieva\.ru\/sitemap\.xml\n$/);
 assert.match(sitemap.text, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
-const expectedSitemapPaths = ['/', '/cases/avtomatizaciya-rabochego-mesta-myasnika/', '/cases/locapp-pervaya-versiya-prilozheniya/', '/uslugi/codex-dlya-rukovoditeley/', '/cases/hmb-bank/', '/cases/banana-traders/', '/cases/tactus/', '/cases/ommt/', '/cases/artball/', '/uslugi/razrabotka-tz/'];
+const expectedSitemapPaths = ['/', '/cases/avtomatizaciya-rabochego-mesta-myasnika/', '/cases/locapp-pervaya-versiya-prilozheniya/', '/uslugi/codex-dlya-rukovoditeley/', '/cases/hmb-bank/', '/cases/banana-traders/', '/cases/tactus/', '/cases/ommt/', '/cases/artball/', '/uslugi/razrabotka-tz/', '/uslugi/avtomatizaciya-biznes-processov/'];
 const sitemapUrls = [...sitemap.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.deepEqual(sitemapUrls.sort(), expectedSitemapPaths.map((path) => 'https://maria-galieva.ru' + path).sort());
 assert.match(sitemap.text, /<loc>https:\/\/maria-galieva\.ru\/cases\/avtomatizaciya-rabochego-mesta-myasnika\/<\/loc>/);
@@ -131,3 +131,8 @@ assert.match(tzService.text, /<meta name="robots" content="index, follow"/);
 assert.match(tzService.text, /<link rel="canonical" href="https:\/\/maria-galieva\.ru\/uslugi\/razrabotka-tz\/"/);
 assert.match(home.text, /href="\/uslugi\/razrabotka-tz\/">Подробнее<\/a>/);
 assert.doesNotMatch(home.text, /Проектирование многостраничного сайта/);
+
+const automationService = await fetchText("/uslugi/avtomatizaciya-biznes-processov/");
+assert.equal(automationService.response.status,200);
+assert.match(automationService.text, /<meta name="robots" content="index, follow"/);
+assert.ok(home.text.includes('href="/uslugi/avtomatizaciya-biznes-processov/">Подробнее</a>'));

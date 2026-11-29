@@ -11,11 +11,11 @@
 .bt-audit p, .bt-data-flow p, .bt-process p, .bt-benefits p { margin-top: 12px; }
 .bt-data { background: #f4f7fa; }
 .bt-data-flow, .bt-process, .bt-steps, .bt-results { list-style: none; padding: 0; margin: 0; }
-.bt-data-flow li, .bt-process li { border-top: 2px solid #de7d24; padding-top: 24px; }
+.bt-data-flow li, .bt-process li { border-top: 2px solid #f3a047; padding-top: 24px; }
 .bt-interview, .bt-product { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .7fr); align-items: center; gap: clamp(32px, 6vw, 80px); }
 .bt-steps { counter-reset: steps; }
 .bt-steps li { counter-increment: steps; position: relative; border-top: 1px solid #dbe3ea; padding: 24px 0 24px 48px; }
-.bt-steps li::before { content: '0' counter(steps); position: absolute; left: 0; top: 28px; font-size: 13px; color: #a55314; }
+.bt-steps li::before { content: '0' counter(steps); position: absolute; left: 0; top: 28px; font-size: 13px; color:var(--site-accent-text,#a55314); }
 .bt-steps p { margin-top: 12px; }
 .bt-phone { width: min(100%, 190px); justify-self: center; }
 .bt-phone a { display: block; background: white; border: 7px solid #233344; border-radius: 24px; overflow: hidden; }
@@ -23,7 +23,7 @@
 .bt-product { grid-template-columns: minmax(0, .7fr) minmax(0, 1.4fr); }
 .bt-results li { padding: 24px 0; border-top: 1px solid #dbe3ea; font-size: 20px; line-height: 1.55; color: #102a43; }
 .bt .bt-team { font-size: 14px; margin-top: 32px; }
-.bt-benefits article { border-top: 2px solid #de7d24; padding-top: 24px; }
+.bt-benefits article { border-top: 2px solid #f3a047; padding-top: 24px; }
 .bt-trust { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #456074; }
 .bt .bt-trust p { font-size: 14px; max-width: 350px; }
 .bt-retailers { display: flex; align-items: center; gap: 36px; color: #fff; font-size: 28px; letter-spacing: -.03em; }
@@ -46,7 +46,7 @@
 /* Distinct formats: audit cards, connected data flow, subscription steps, result. */
 .bt-audit { gap: 16px; }
 .bt-audit > div { padding: 24px; background: #fff; border: 1px solid #dbe3ea; border-radius: var(--card-radius, 10px); }
-.bt-audit > div:first-child { background: #fff1e3; border-color: #f0cfad; }
+.bt-audit > div:first-child { background: #fff1e3; border-color: #f3a047; }
 .bt-data-flow { gap: 0; }
 .bt-data-flow li { position: relative; border: 0; padding: 0 28px 0 0; }
 .bt-data-flow li::before { content: ''; position: absolute; left: 0; right: 0; top: 20px; height: 1px; background: #b7c5d0; }
@@ -55,7 +55,7 @@
 .bt-process { counter-reset: subscription; gap: 0; border: 1px solid #456074; border-radius: 12px; overflow: hidden; }
 .bt-process li { counter-increment: subscription; position: relative; border: 0; padding: 24px; }
 .bt-process li + li { border-left: 1px solid #456074; }
-.bt-process li::before { content: '0' counter(subscription); display: block; color: #f1ad6c; font-size: 14px; margin-bottom: 20px; }
+.bt-process li::before { content: '0' counter(subscription); display: block; color:var(--site-accent-text,#a55314); font-size: 14px; margin-bottom: 20px; }
 .bt-results { display: flex; flex-direction: column; }
 .bt-results .bt-payback { order: -1; border: 0; background: #fff1e3; border-radius: var(--card-radius, 10px); padding: 24px; margin-bottom: 8px; }
 .bt-payback strong { display: block; font-size: clamp(38px, 4vw, 54px); line-height: 1.1; letter-spacing: -.04em; margin-bottom: 12px; }

@@ -50,7 +50,7 @@ assert.match(home, /<meta name="twitter:image"/);
 if (mode === 'open') {
   assert.equal(metaRobots(home), 'index, follow');
   assert.match(robots, /^User-agent: \*\nAllow: \/\nSitemap: https:\/\/maria-galieva\.ru\/sitemap\.xml\n$/);
-  assert.equal(urlCount(sitemap), 10);
+  assert.equal(urlCount(sitemap), 11);
   assert.equal(metaRobots(casePage), 'index, follow');
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/cases\/avtomatizaciya-rabochego-mesta-myasnika\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/maria-galieva\.ru\/<\/loc>/);
@@ -137,3 +137,10 @@ assert.match(tzPage, /от 100 000 ₽/);
 assert.match(home, /class="offer tz-service-offer"/);
 assert.match(home, /href="\/uslugi\/razrabotka-tz\/">Подробнее<\/a>/);
 assert.doesNotMatch(home, /Проектирование многостраничного сайта/);
+
+const automation = await read('uslugi/avtomatizaciya-biznes-processov/index.html');
+assert.match(automation, /Аудит и автоматизация бизнес-процессов/);
+assert.ok(automation.includes('5 000 ₽'));
+assert.ok(automation.includes('Процесс до') && automation.includes('Процесс после'));
+assert.ok(!automation.includes('class="au-transform-arrow"'));
+assert.ok(automation.includes('<meta name="robots" content="'+(mode==='open'?'index, follow':'noindex, nofollow')+'"'));

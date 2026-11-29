@@ -1,14 +1,14 @@
 .site-header .header-cta.site-primary-cta,header .small-button.site-primary-cta{
   display:inline-flex;align-items:center;justify-content:center;min-height:42px;
-  padding:9px 15px;border:1px solid #a74614;border-radius:var(--button-radius, 6px);
-  background:#a74614;color:#fff;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  padding:9px 15px;border:1px solid #f3a047;border-radius:var(--button-radius, 6px);
+  background:#f3a047;color:#fff;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;
   text-align:center;text-decoration:none;white-space:nowrap
 }
 .site-header .header-cta.site-primary-cta:hover,header .small-button.site-primary-cta:hover{
-  color:#fff;background:#89370e;border-color:#89370e;transform:none;box-shadow:none
+  color:#fff;background:#f3a047;border-color:#f3a047;transform:none;box-shadow:none
 }
 .site-header .header-cta.site-primary-cta:focus-visible,header .small-button.site-primary-cta:focus-visible{
-  outline:3px solid #a74614;outline-offset:3px
+  outline:3px solid #f3a047;outline-offset:3px
 }
 @media(max-width:740px){
   .site-header .header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
