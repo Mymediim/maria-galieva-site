@@ -649,15 +649,6 @@ h1 {
   gap: 18px;
 }
 
-.thought-track::before {
-  content: "";
-  position: absolute;
-  left: 42px;
-  right: 42px;
-  top: 25px;
-  height: 2px;
-  background: var(--line-strong);
-}
 
 .thought-step {
   position: relative;
@@ -665,18 +656,18 @@ h1 {
   padding: 0;
 }
 
-.thought-step:not(:last-child)::after { display: none; }
 
 .thought-step svg {
-  width: 52px;
-  height: 52px;
+  width: 32px;
+  height: 32px;
   margin: 0 0 21px;
-  padding: 13px;
-  border: 1px solid var(--orange-600);
-  border-radius: 50%;
-  background:var(--site-accent-text,#a55314);
-  stroke: var(--navy-950);
-  box-shadow: 0 0 0 8px var(--soft);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-accent-text, #a55314);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 
 .thought-step .micro {
@@ -1399,14 +1390,6 @@ h1 {
   .thought { padding: 24px 18px 8px; }
   .thought-title { margin-bottom: 30px; font-size: 29px; }
   .thought-track { grid-template-columns: 1fr; gap: 0; }
-  .thought-track::before {
-    left: 25px;
-    right: auto;
-    top: 26px;
-    bottom: 38px;
-    width: 2px;
-    height: auto;
-  }
 
   .thought-step {
     display: grid;
@@ -1420,7 +1403,7 @@ h1 {
     grid-column: 1;
     grid-row: 1 / 4;
     margin: 0;
-    box-shadow: 0 0 0 7px var(--soft);
+
   }
 
   .thought-step .micro,
