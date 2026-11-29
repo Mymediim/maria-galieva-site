@@ -144,3 +144,6 @@ assert.ok(automation.includes('5 000 ₽'));
 assert.ok(automation.includes('Процесс до') && automation.includes('Процесс после'));
 assert.ok(!automation.includes('class="au-transform-arrow"'));
 assert.ok(automation.includes('<meta name="robots" content="'+(mode==='open'?'index, follow':'noindex, nofollow')+'"'));
+
+assert.equal((home.match(/class="offer tz-service-offer"/g)||[]).length,2);
+assert.ok(!home.includes("Обсудить стоимость на бесплатной встрече"));

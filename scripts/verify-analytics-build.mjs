@@ -10,7 +10,7 @@ const fail = (message) => {
 };
 
 const expectedEvents = [
-  ['calendar_click', ['header', 'hero', 'meeting', 'services']],
+  ['calendar_click', ['header', 'hero', 'meeting']],
   ['telegram_click', ['hero', 'meeting', 'footer']],
   ['it_production_click', ['cases', 'method', 'footer']],
   ['case_click', ['locapp', 'hmb-bank', 'banana-traders']],
