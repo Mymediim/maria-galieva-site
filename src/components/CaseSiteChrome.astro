@@ -34,6 +34,12 @@ if (part === 'header') {
       '<a class="header-cta site-primary-cta" href="#contacts" data-application-source="Меню">Оставить заявку</a>',
     );
   }
+  const headerAction = markup.match(/<a class="header-cta site-primary-cta"[^>]*>[^<]*<\/a>/)?.[0];
+  if (headerAction) {
+    const mobileAction = headerAction.replace('class="header-cta site-primary-cta"', 'class="lc-button mobile-header-cta"');
+    markup = markup.replace('</nav>', mobileAction + '</nav>');
+  }
+
 }
 const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } }`;
 ---

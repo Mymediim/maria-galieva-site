@@ -16,3 +16,12 @@
     padding-inline:8px;font-size:11px;white-space:normal
   }
 }
+
+/* On mobile the action belongs to the expanded navigation, not the logo row. */
+.site-header .nav .mobile-header-cta{display:none!important}
+@media(max-width:1099px){
+ .site-header .header-inner{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important}
+ .site-header .header-inner>.header-cta{display:none!important}
+ .site-header .nav .mobile-header-cta{display:flex!important;justify-content:center;align-items:center;width:100%;min-height:48px;margin-top:12px;padding:14px 18px;font-size:15px;line-height:1.3;text-align:center;white-space:normal}
+ .site-header .nav .mobile-header-cta::after{display:none}
+}

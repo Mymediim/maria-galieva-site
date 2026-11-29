@@ -37,4 +37,4 @@
 
 .mvp-page .mvp-price-label{display:block;font-size:15px;font-weight:400;margin-bottom:8px}.mvp-page .mvp-package-copy>p:first-child strong{display:block}
 
-@media(max-width:360px){.mvp-page .site-header .wordmark{font-size:12px!important;gap:5px!important;letter-spacing:-.035em!important}.mvp-page .site-header .wordmark-logo{width:22px!important;height:22px!important}.mvp-page .site-header .header-inner{gap:6px!important}.mvp-page .mvp-package-copy>p:first-child strong{font-size:19px}}
+@media(max-width:360px){.mvp-page .mvp-package-copy>p:first-child strong{font-size:19px}}
