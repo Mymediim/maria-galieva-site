@@ -189,7 +189,7 @@ h3{font-size:var(--type-h3);line-height:1.25;letter-spacing:-.02em}
 .quote blockquote{margin:18px 0}
 .quote blockquote p{margin-bottom:.75em}
 
-.tariff-scroll{overflow-x:auto;border:1px solid var(--line)}
+.tariff-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--panel-radius,12px)}
 .tariff-table{width:100%;min-width:650px;table-layout:fixed;border-collapse:collapse;text-align:left}
 .tariff-table th,.tariff-table td{padding:10px clamp(12px,2vw,24px);vertical-align:top;border-inline-end:1px solid var(--line)}
 .tariff-table tr>:last-child{border-inline-end:0}
@@ -308,4 +308,5 @@ dialog {
 #question-form>#application-status{margin:16px 0 0}
 @media(max-width:700px){#question-form>.button{align-self:stretch;width:100%}}
 
+/* Accessible orange text; decorative fills retain the approved palette. */
 em,.lesson-number,.contact-link{color:#a95612}
