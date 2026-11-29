@@ -1,16 +1,16 @@
 /* Shared project CTA across case pages. */
 body main a.case-project-button,
 body main a.case-project-button:visited {
-  background: #f3a047;
-  border-color: #f3a047;
+  background:var(--site-accent-text,#a55314);
+  border-color:var(--site-accent-text,#a55314);
   color: #102a43 !important;
 }
 body main a.case-project-button:hover {
-  background: #f3a047;
-  border-color: #f3a047;
+  background:var(--site-accent-text,#a55314);
+  border-color:var(--site-accent-text,#a55314);
   color: #102a43 !important;
 }
 body main a.case-project-button:focus-visible {
-  outline: 3px solid #f3a047;
+  outline:3px solid var(--site-accent-text,#a55314);
   outline-offset: 4px;
 }

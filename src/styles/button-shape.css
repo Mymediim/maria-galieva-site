@@ -17,3 +17,7 @@ html:root body .case-gallery-nav:not([hidden]){box-sizing:border-box;background:
 html:root body .case-gallery-picker{gap:8px;min-width:0;flex-wrap:wrap}
 html:root body .case-gallery-controls{gap:10px;flex-shrink:0;padding-inline:2px}
 @media(max-width:700px){html:root body .case-gallery-nav:not([hidden]){padding:12px;gap:12px;flex-direction:column;align-items:stretch}html:root body .case-gallery-picker{width:100%;gap:8px}html:root body .case-gallery-controls{align-self:flex-end;margin-left:0}html:root body .case-gallery-picker button{white-space:normal;text-align:left;max-width:100%}}
+
+/* Contextual accent: text, numbers and decoration follow their surface. */
+.tz-navy,.tz-contacts,.tz-package-dark,.au-implementation,.actions,.case-callback,.case-request,.lc-dark,.hmb-cover,.method,.final,.convergence-result,.myasorubka-teaser-visual,.tz-blueprint,.case-visual,.offers-cta,.effect-band,.hero-result,.floating{--site-accent-text:#f3a047}
+html:root body h1 :is(em,.hero-result){color:var(--site-accent-text,#a55314)!important;font-style:normal}

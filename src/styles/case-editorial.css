@@ -23,7 +23,7 @@
 .case-reviewed main .ab-intro + .lc-button { margin-top: 24px; }
 .case-reviewed main .case-audit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin-top: 28px; }
 .case-reviewed main .case-audit-grid article { padding: 24px; background: #fff; border: 1px solid #dbe3ea; border-radius: 10px; }
-.case-reviewed main .case-audit-grid article:first-child { border-top: 3px solid #f3a047; padding-top: 22px; }
+.case-reviewed main .case-audit-grid article:first-child { border-top:3px solid var(--site-accent-text,#a55314); padding-top: 22px; }
 .case-reviewed main .case-audit-grid h3 { font-size: 21px; }
 .case-reviewed main .case-audit-grid p { margin-top: 12px; font-size: 16px; }
 .case-reviewed main .case-benefit-rows { margin-top: 28px; border-top: 1px solid #dbe3ea; }
@@ -65,7 +65,7 @@
 .case-reviewed main .tc-outcomes { margin-top: 28px; }
 .case-reviewed main .tc-review { gap: 32px; }
 .case-reviewed main .tc-review-note { background: #f4f7fa; padding: 26px; }
-.case-reviewed main .contact, .case-reviewed main .lc-contact { padding: 32px; margin-block: 24px 40px; border: 1px solid #f3a047; border-radius: 12px; background: #fff1e3; }
+.case-reviewed main .contact, .case-reviewed main .lc-contact { padding: 32px; margin-block: 24px 40px; border:1px solid var(--site-accent-text,#a55314); border-radius: 12px; background: #fff1e3; }
 .case-reviewed main .lc-soft:has(> .lc-contact) { background: #fff; padding-block: 0; }
 .case-reviewed main .contact h2 { color: #102a43; }
 .case-reviewed main .contact p { color: #617184; }
