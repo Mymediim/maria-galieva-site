@@ -189,6 +189,6 @@ const content = {
   </form>
 </div>
 </section>
-<section class="tz-section" id="faq"><div class="tz-wrap tz-faq"><div class="tz-section-head"><span class="tz-kicker">08 / Вопросы</span><h2>Что важно знать до начала</h2></div>{content[10].map(x=><details><summary>{x.heading}<span aria-hidden="true">+</span></summary><div set:html={x.body}/></details>)}</div></section>
+<section class="tz-section" id="faq"><div class="tz-wrap tz-faq site-faq"><div class="tz-section-head"><span class="tz-kicker">08 / Вопросы</span><h2>Что важно знать до начала</h2></div>{content[10].map(x=><details><summary>{x.heading}</summary><div set:html={x.body}/></details>)}</div></section>
 </main><CaseSiteChrome part="footer" compactFooter/><CookieConsent/>
 <script>import '../../scripts/cases-carousel'; import { bindCaseCallback } from '../../scripts/case-callback.mjs'; document.querySelectorAll<HTMLFormElement>('[data-case-callback]').forEach(bindCaseCallback);</script></body></html>

@@ -1,3 +1,4 @@
+@import "./faq.css";
 /* Shared action hierarchy: primary, secondary and navigation controls. */
 :root{--button-radius:6px;--card-radius:10px;--panel-radius:12px;--site-accent:#f3a047;--site-accent-hover:#f7b66d;--site-button-text:#102a43;--site-accent-text:#a55314}
 html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.header-cta,a.tz-service-details,a.btn,button[type="submit"],button[data-cookie-accept],a.tz-secondary,a.button.outline,a.button.secondary,a.lc-button.hmb-bank-link,a.button[href^="https://it-production.dev"],a.lc-button[href^="https://it-production.dev"],.cookie-consent__secondary,.cookie-settings,.case-gallery button,.scenario-tabs button,.slider-controls button){border:0!important;border-radius:var(--button-radius)!important;box-shadow:none!important;text-shadow:none!important;text-decoration:none!important;font-weight:700!important;transform:translateY(0)!important;transition:background-color .2s ease,color .2s ease,transform .2s ease!important}
@@ -8,7 +9,7 @@ html:root body :is(a.tz-secondary,a.button.outline,a.button.secondary,a.lc-butto
 html:root body .case-gallery button[aria-pressed=true]{background:#e4edf4!important;color:#102a43!important;font-weight:800!important;text-decoration:none!important}
 html:root body button{font-weight:700!important}
 html:root body button:disabled{cursor:not-allowed;opacity:.35}
-html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.tz-secondary,a.header-cta,a.tz-service-details,a.btn,button):focus-visible{outline:2px solid #102a43!important;outline-offset:4px}
+html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.tz-secondary,a.header-cta,a.tz-service-details,a.btn,button):focus-visible{outline:2px solid var(--site-accent-text,#a55314)!important;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html:root body :is(a.button,a.small-button,a.lc-button,a.tz-button,a.tz-secondary,a.header-cta,a.tz-service-details,a.btn,button){transition:none!important}}
 
 /* Gallery navigation is a padded panel, independent of the case card. */
@@ -19,7 +20,7 @@ html:root body .case-gallery-controls{gap:10px;flex-shrink:0;padding-inline:2px}
 @media(max-width:700px){html:root body .case-gallery-nav:not([hidden]){padding:12px;gap:12px;flex-direction:column;align-items:stretch}html:root body .case-gallery-picker{width:100%;gap:8px}html:root body .case-gallery-controls{align-self:flex-end;margin-left:0}html:root body .case-gallery-picker button{white-space:normal;text-align:left;max-width:100%}}
 
 /* Contextual accent: text, numbers and decoration follow their surface. */
-.tz-navy,.tz-contacts,.tz-package-dark,.au-implementation,.actions,.case-callback,.case-request,.lc-dark,.hmb-cover,.method,.final,.convergence-result,.myasorubka-teaser-visual,.tz-blueprint,.case-visual,.offers-cta,.effect-band,.hero-result,.floating{--site-accent-text:#f3a047}
+.tz-navy,.tz-contacts,.tz-package-dark,.au-implementation,.actions,.case-callback,.case-request,.lc-dark,.hmb-cover,.method,.final,.convergence-result,.myasorubka-teaser-visual,.tz-blueprint,.case-visual,.offers-cta,.effect-band,.floating{--site-accent-text:#f3a047}
 html:root body h1 :is(em,.hero-result){color:var(--site-accent-text,#a55314)!important;font-style:normal}
 
 /* All selected navigation controls keep the white variant; only hover is navy. */

@@ -79,17 +79,17 @@ const schema = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Articl
 <style>
 .ab-context-section{border-top:1px solid var(--ab-line)}
 .ab-context article{padding:26px;border:1px solid var(--ab-line);border-radius:var(--card-radius,10px);background:#fff}
-.ab-context article:nth-child(2){border-top:4px solid var(--orange);padding-top:23px}
+.ab-context article:nth-child(2){border-top:4px solid var(--site-accent-text,#a55314);padding-top:23px}
 .ab-decisions{gap:0;border:1px solid #456074;border-radius:var(--panel-radius,12px);overflow:hidden}
 .ab-decisions article{padding:28px;border:0;background:#173b5e}
 .ab-decisions article+article{border-left:1px solid #456074}
 .ab-team-section{padding-top:64px;padding-bottom:64px}
-.ab-steps li{border:0;border-left:3px solid var(--orange);padding:18px 24px;margin-bottom:16px;background:#f4f7fa;border-radius:0 var(--card-radius,10px) var(--card-radius,10px) 0}
+.ab-steps li{border:0;border-left:3px solid var(--site-accent-text,#a55314);padding:18px 24px;margin-bottom:16px;background:#f4f7fa;border-radius:0 var(--card-radius,10px) var(--card-radius,10px) 0}
 .ab-steps li:last-child{padding-bottom:18px;margin-bottom:0}
 .ab-phone{padding:16px;background:#102a43;border-radius:var(--panel-radius,12px);width:min(100%,252px)}
 .ab-phone img{border:0;border-radius:var(--card-radius,10px)}
-.ab-result{margin-bottom:48px;padding:36px;border:1px solid #f3a047;border-top:4px solid var(--orange);border-radius:var(--panel-radius,12px);background:#fff1e3}
-.ab-result article{border-color:#f3a047}
+.ab-result{margin-bottom:48px;padding:36px;border:1px solid var(--site-accent-text,#a55314);border-top:4px solid var(--site-accent-text,#a55314);border-radius:var(--panel-radius,12px);background:#fff1e3}
+.ab-result article{border-color:var(--site-accent-text,#a55314)}
 .ab-result h3{font-size:20px}
 @media(min-width:1100px){.ab h1,.ab h2{white-space:nowrap}.ab h2{font-size:clamp(28px,2.6vw,36px)}}
 @media(max-width:800px){.ab-decisions article+article{border-left:0;border-top:1px solid #456074}.ab-decisions article,.ab-context article{padding:22px}.ab-team-section{padding-block:36px}.ab-result{padding:26px 20px;margin-bottom:28px}.ab-steps li{padding:18px}.ab-result h2{font-size:clamp(25px,5vw,32px)}}

@@ -1,0 +1,69 @@
+/* Shared FAQ. Imported by the common site controls stylesheet. */
+html body .site-faq > details {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid #d5dfe7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: none;
+  color: #102a43;
+}
+html body .site-faq > details + details { margin-top: 13px; }
+html body .site-faq > details[open] { border-color: #a55314; }
+html body .site-faq > details > summary {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-height: 80px;
+  margin: 0;
+  padding: 24px 82px 24px 26px;
+  border-radius: 10px;
+  list-style: none;
+  color: #102a43;
+  font: 700 19px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.02em;
+  cursor: pointer;
+}
+html body .site-faq summary::-webkit-details-marker { display: none; }
+html body .site-faq > details > summary::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(#102a43, #102a43) center / 14px 2px no-repeat,
+    linear-gradient(#102a43, #102a43) center / 2px 14px no-repeat, #fff;
+}
+html body .site-faq > details[open] > summary::after {
+  background: linear-gradient(#102a43, #102a43) center / 14px 2px no-repeat, #fff;
+}
+html body .site-faq > details > summary:hover { background-color: #fff; }
+html body .site-faq > details > summary::after { transition: background-color .2s ease, transform .2s ease; }
+html body .site-faq > details > summary:hover::after { background: linear-gradient(#fff, #fff) center / 14px 2px no-repeat, linear-gradient(#fff, #fff) center / 2px 14px no-repeat, #102a43; transform: translateY(-2px); }
+html body .site-faq > details[open] > summary:hover::after { background: linear-gradient(#fff, #fff) center / 14px 2px no-repeat, #102a43; }
+@media (prefers-reduced-motion: reduce) { html body .site-faq > details > summary::after { transition: none; } html body .site-faq > details > summary:hover::after { transform: none; } }
+html body .site-faq > details > summary:focus-visible {
+  outline: 3px solid #a55314;
+  outline-offset: 4px;
+}
+html body .site-faq > details > :not(summary) {
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: 0;
+  padding: 0 26px 26px;
+  color: #536778;
+  font-size: 16px;
+  line-height: 1.7;
+}
+html body .site-faq > details > div p { margin: 0 0 16px; font-size: inherit; line-height: inherit; color: inherit; }
+html body .site-faq > details > div > :last-child { margin-bottom: 0; }
+html body .site-faq details a { color: #102a43; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  html body .site-faq > details > summary { min-height: 74px; padding: 21px 67px 21px 19px; font-size: 17px; }
+  html body .site-faq > details > summary::after { top: 21px; right: 19px; }
+  html body .site-faq > details > :not(summary) { padding: 0 19px 23px; }
+}

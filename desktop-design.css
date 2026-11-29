@@ -25,7 +25,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  min-width: 1180px;
+  min-width: 320px;
   margin: 0;
   color: var(--ink);
   background: var(--paper);
@@ -229,11 +229,11 @@ h1 {
 }
 
 .hero-result {
-  display: inline-block;
-  padding: .02em .16em .1em;
-  border-radius: 5px;
-  color: var(--navy-950);
-  background:var(--site-accent-text,#a55314);
+  display: inline;
+  padding: 0;
+  border-radius: 0;
+  color: var(--site-accent-text,#a55314);
+  background: transparent;
   font-weight: 820;
   letter-spacing: -.045em;
 }
@@ -397,7 +397,7 @@ h1 {
 
 .situation-icon--interface i::after {
   inset: 7px 4px auto;
-  border-top: 2px solid var(--orange-600);
+  border-top: 2px solid var(--site-accent-text,#a55314);
 }
 
 .situation-icon--process i {
@@ -894,7 +894,7 @@ h1 {
   grid-template-rows: auto auto;
   gap: 0;
   overflow: hidden;
-  border: 1px solid rgba(222, 125, 36, .28);
+  border: 1px solid var(--site-accent-text,#a55314);
   border-radius: var(--panel-radius, 12px);
   background: var(--paper);
   box-shadow: var(--shadow-md);
@@ -1102,45 +1102,17 @@ h1 {
 
 .offers-cta p { color: rgba(255, 255, 255, .68); }
 
-.faq-list {
-  display: grid;
-  gap: 13px;
-  border: 0;
-}
 
-details {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--card-radius, 10px);
-  background: var(--paper);
-  box-shadow: 0 7px 20px rgba(16, 42, 67, .045);
-}
 
-details[open] { border-color: rgba(242, 157, 73, .7); }
 
-summary {
-  padding: 24px 26px;
-  color: var(--navy-950);
-  font-size: 19px;
-}
 
-summary::after {
-  width: 31px;
-  height: 31px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--navy-950);
-  background: var(--orange-100);
-  font-size: 23px;
-}
 
-details p {
-  max-width: 830px;
-  padding: 0 26px 28px;
-  color: var(--muted);
-}
+
+
+
+
+
+
 
 .final {
   padding: clamp(46px, 5.5vw, 76px) 0 28px;
@@ -1488,8 +1460,8 @@ details p {
   .offer .price { font-size: 18px; }
   .offers-cta { padding: 26px 23px; }
 
-  summary { padding: 21px 19px; font-size: 17px; }
-  details p { padding: 0 19px 23px; }
+
+
 
   .final-grid { gap: 26px; padding-bottom: 44px; }
   .final h2 { font-size: 37px; }

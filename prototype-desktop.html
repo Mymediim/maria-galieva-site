@@ -160,13 +160,13 @@
     .offer .boundary { margin-top: auto; padding-top: 21px; border-top: 1px solid var(--line); color: #555; font-size: 13px; }
     .offers-cta { margin-top: 36px; display: flex; align-items: center; gap: 30px; }
     .offers-cta p { margin: 0; max-width: 520px; font-size: 14px; color: var(--muted); }
-    .faq-list { border-top: 1px solid var(--ink); }
-    details { border-bottom: 1px solid var(--line); }
-    summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr 28px; align-items: center; gap: 24px; padding: 25px 3px; font-weight: 700; font-size: 20px; letter-spacing: -.025em; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 28px; font-weight: 400; text-align: right; }
-    details[open] summary::after { content: "−"; }
-    details p { max-width: 750px; margin: 0; padding: 0 0 27px; font-size: 16px; }
+    
+    
+    
+    
+    
+    
+    
     .final { padding: 74px 0 38px; background: #efefef; }
     .final-grid { display: grid; grid-template-columns: 1fr auto; gap: 8%; align-items: center; }
     .final h2 { max-width: 750px; font-size: clamp(38px, 4vw, 57px); letter-spacing: -.055em; line-height: 1.08; margin: 23px 0 0; }
@@ -235,7 +235,7 @@
       .offer h3 { font-size: 27px; }
       .offer .price { font-size: 18px; }
       .offers-cta { align-items: flex-start; flex-direction: column; }
-      summary { font-size: 17px; }
+      
       .final { padding-top: 75px; }
       .final-actions { margin-top: 24px; }
       .footer-bottom { align-items: flex-start; flex-direction: column; margin-top: 65px; }
@@ -245,7 +245,7 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal-enabled .reveal { opacity: 1; transform: none; }
     }
-
+  
 /* Linked service card: one semantic link covers the entire card. */
 .tz-service-offer{position:relative}.tz-service-details{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;margin-top:auto;padding:13px 21px;min-height:46px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:700;text-decoration:none;color:inherit}.tz-service-details::after{content:"";position:absolute;inset:0;border-radius:inherit}.tz-service-offer:hover{border-color:#b9cbd8}.tz-service-offer:has(.tz-service-details:focus-visible){outline:3px solid var(--site-accent-text,#a55314);outline-offset:4px}.tz-service-details:focus-visible{outline:none}
 </style>
@@ -486,7 +486,7 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head reveal"><span class="eyebrow">07 / Вопросы</span><h2 id="faq-title">Частые вопросы</h2></div>
-        <div class="faq-list reveal">
+        <div class="faq-list reveal site-faq">
           <details><summary>С какими задачами помогает продуктовый консультант?</summary><p>Я помогаю превратить идею или бизнес-задачу в понятное решение: определить, каким должен быть сайт, приложение или другой цифровой продукт. Для действующего бизнеса — разобраться, какие процессы стоит изменить и как подойти к их трансформации и автоматизации. Изучаю текущую работу, цели и ограничения, затем готовлю материалы, с которыми можно принимать решения и переходить к реализации.</p></details>
           <details><summary>С чего начать разработку сайта для бизнеса?</summary><p>С определения задачи сайта: для кого он нужен, что посетитель должен понять и какое действие совершить. Затем прорабатываем структуру, содержание и основные сценарии. При необходимости создаём прототип, чтобы увидеть будущий сайт, обсудить идею и доработать её до существенных затрат на дизайн и разработку. Такой подход подходит и для нового сайта, и для переосмысления существующего.</p></details>
           <details><summary>Есть идея мобильного приложения или цифрового продукта. Что сделать до разработки?</summary><p>Сначала нужно определить пользователей, их задачи и состав первой версии. Я помогаю описать основные сценарии, функции и экраны. При необходимости создаём прототип: он позволяет визуализировать идею, обсудить её с будущими пользователями и командой, найти пробелы и внести изменения до начала разработки и крупных вложений.</p></details>
