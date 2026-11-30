@@ -1,20 +1,54 @@
 ---
+import '../styles/button-shape.css';
+import '../styles/site-footer.css';
+import CaseCallback from './CaseCallback.astro';
+import PublicProfiles from './PublicProfiles.astro';
+import RelatedServices from './RelatedServices.astro';
+import '../styles/header-application-button.css';
 import prototypeSource from '../../prototype-desktop.html?raw';
 import desktopStyles from '../../desktop-design.css?raw';
-const { part, compact = false } = Astro.props;
+interface Props {
+  part: 'header' | 'footer';
+  application?: boolean;
+  compactFooter?: boolean;
+}
+const { part, application = false } = Astro.props;
+const hasCaseCallback = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/cases/');
 const baseStyles = prototypeSource.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let markup = part === 'header'
   ? prototypeSource.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0] ?? ''
   : prototypeSource.match(/<footer class="final"[\s\S]*?<\/footer>/)?.[0] ?? '';
-if (part === 'footer' && compact) {
- markup = markup.replace(/<div class="final-grid reveal">[\s\S]*?(?=<div class="footer-bottom">)/, '');
- markup = markup.replace('class="final"', 'class="final final-compact"');
+if (part === 'footer') {
+  markup = markup.replace(/<div class="footer-contact-row">[\s\S]*?(?=<div class="footer-columns">)/, '');
 }
-markup = markup.replaceAll('href="#', 'href="/#');
-if (part === 'header') markup = markup.replace('<nav class="nav" aria-label="Разделы сайта">', '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="case-site-nav"><span class="sr-only">Открыть меню</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button><nav class="nav" id="case-site-nav" aria-label="Разделы сайта">');
-const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } .final.final-compact { padding-top: 32px; } .final-compact .footer-bottom { margin-top: 0; } }`;
+markup = markup.replaceAll('src="assets/', 'src="/');
+if (Astro.url.pathname !== '/') {
+  markup = markup.replaceAll('href="#', 'href="/#');
+}
+if (part === 'header') {
+  markup = markup.replace(
+    '<nav class="nav" aria-label="Разделы сайта">',
+    '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Открыть меню</span><span class="menu-icon-open"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></span><span class="menu-icon-close"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></span></button><nav class="nav" id="site-nav" aria-label="Разделы сайта">',
+  );
+  if (application) {
+    markup = markup.replace(
+      /<a class="header-cta site-primary-cta"[^>]*>[^<]*<\/a>/,
+      '<a class="header-cta site-primary-cta" href="#contacts" data-application-source="Меню">Оставить заявку</a>',
+    );
+  }
+  const headerAction = markup.match(/<a class="header-cta site-primary-cta"[^>]*>[^<]*<\/a>/)?.[0];
+  if (headerAction) {
+    const mobileAction = headerAction.replace('class="header-cta site-primary-cta"', 'class="lc-button mobile-header-cta"');
+    markup = markup.replace('</nav>', mobileAction + '</nav>');
+  }
+
+}
+const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } }`;
 ---
 {part === 'header' && <style is:global set:html={styles} />}
+{part === 'footer' && <RelatedServices />}
+{part === 'footer' && hasCaseCallback && <CaseCallback />}
+{part === 'footer' && Astro.url.pathname === '/' && <PublicProfiles />}
 <div class="site-chrome" style="display: contents"><Fragment set:html={markup} /></div>
 <script>
   const header = document.querySelector('.site-chrome .site-header');
@@ -25,3 +59,5 @@ const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   window.addEventListener('resize',()=>{if(innerWidth>=1100)close();});
 </script>
+
+

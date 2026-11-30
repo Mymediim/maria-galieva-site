@@ -1,0 +1,36 @@
+---
+const profiles = [
+  { name: 'Telegram «Бизнес за кодом»', url: 'https://t.me/nocodepro_blog', logo: 'telegram.ico' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mediim/', logo: 'linkedin.ico' },
+  { name: 'TenChat', url: 'https://tenchat.ru/1879594', logo: 'tenchat.png' },
+  { name: 'Сетка', url: 'https://setka.ru/users/9e4a16c4-0343-4940-9e8a-27f8e8bae50e', logo: 'setka.ico' },
+  { name: 'Facebook', url: 'https://www.facebook.com/mymediim', logo: 'facebook.ico' },
+];
+---
+<section class="public-profiles" aria-labelledby="public-profiles-heading">
+  <div class="public-profiles-wrap">
+    <h2 id="public-profiles-heading">Где читать мои разборы</h2>
+    <p>Пишу о запуске продуктов, автоматизации и применении ИИ в работе. Консультирую онлайн по всему миру.</p>
+    <nav aria-label="Публичные профили Марии Галиевой">
+      <ul>{profiles.map(profile => <li>
+        <a class="button secondary public-profile-button" href={profile.url} target="_blank" rel="noopener noreferrer" data-analytics-event="social_click" data-analytics-placement="author_profiles">
+          <img src={`/brands/${profile.logo}`} width="24" height="24" alt="" loading="lazy" />
+          <span>{profile.name}</span>
+        </a>
+      </li>)}</ul>
+    </nav>
+  </div>
+</section>
+<style>
+.public-profiles{background:#f3f6f9;color:#102a43;padding:48px 0}
+.public-profiles-wrap{width:min(1180px,calc(100% - 80px));margin-inline:auto}
+.public-profiles h2{font-size:clamp(25px,2.5vw,34px);line-height:1.2;margin:0 0 18px}
+.public-profiles p{font-size:17px;line-height:1.65;color:#536778;margin:0 0 24px;max-width:760px}
+.public-profiles ul{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.public-profiles li{margin:0;min-width:0;max-width:100%}
+.public-profiles .public-profile-button{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;max-width:100%;white-space:normal;text-align:left}
+.public-profile-button img{display:block;flex:0 0 24px;width:24px;height:24px;object-fit:contain}
+.public-profile-button span{min-width:0}
+@media(max-width:760px){.public-profiles{padding:36px 0}.public-profiles-wrap{width:calc(100% - 40px)}}
+@media(max-width:430px){.public-profiles ul{display:grid;grid-template-columns:1fr}.public-profiles .public-profile-button{width:100%}}
+</style>

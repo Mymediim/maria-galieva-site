@@ -1,0 +1,27 @@
+.site-header .header-cta.site-primary-cta,header .small-button.site-primary-cta{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  padding:9px 15px;border:1px solid var(--site-accent-text,#a55314);border-radius:var(--button-radius, 6px);
+  background:var(--site-accent-text,#a55314);color:#fff;font:700 13px/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  text-align:center;text-decoration:none;white-space:nowrap
+}
+.site-header .header-cta.site-primary-cta:hover,header .small-button.site-primary-cta:hover{
+  color:#fff;background:var(--site-accent-text,#a55314);border-color:var(--site-accent-text,#a55314);transform:none;box-shadow:none
+}
+.site-header .header-cta.site-primary-cta:focus-visible,header .small-button.site-primary-cta:focus-visible{
+  outline:3px solid var(--site-accent-text,#a55314);outline-offset:3px
+}
+@media(max-width:740px){
+  .site-header .header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+  .site-header .header-cta.site-primary-cta,header .small-button.site-primary-cta{
+    padding-inline:8px;font-size:11px;white-space:normal
+  }
+}
+
+/* On mobile the action belongs to the expanded navigation, not the logo row. */
+.site-header .nav .mobile-header-cta{display:none!important}
+@media(max-width:1099px){
+ .site-header .header-inner{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important}
+ .site-header .header-inner>.header-cta{display:none!important}
+ .site-header .nav .mobile-header-cta{display:flex!important;justify-content:center;align-items:center;width:100%;min-height:48px;margin-top:12px;padding:14px 18px;font-size:15px;line-height:1.3;text-align:center;white-space:normal}
+ .site-header .nav .mobile-header-cta::after{display:none}
+}

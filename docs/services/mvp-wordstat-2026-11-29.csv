@@ -1,0 +1,24 @@
+query,intent,count,checked_at,period,region,devices,operators,measurement,source,target_block,decision
+разработка mvp,mixed,1539,2026-11-29,2026-10-23/2026-11-21,all,all,none,total,https://wordstat.yandex.ru/?region=all&view=table&words=разработка%20mvp,hero,use
+"""разработка mvp""",mixed,62,2026-11-29,2026-10-23/2026-11-21,all,all,quotes,total,https://wordstat.yandex.ru/,hero,limited_phrase_not_fixed_wordforms
+разработка mvp продукта,mixed,395,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,result,use
+разработка mvp для стартапа,mixed,105,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,situations,use
+разработка mvp под ключ,commercial,96,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,scope,use_after_scope_confirmed
+разработка mvp приложения,mixed,82,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,cases,use
+разработка mvp для бизнеса,mixed,70,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,situations,use
+разработка mvp мобильного приложения,mixed,41,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,cases,use
+услуги по разработке mvp,commercial,26,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,scope,use
+консультация по разработке mvp,commercial,22,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,form,use
+создание mvp,mixed,666,2026-11-29,2026-10-23/2026-11-21,all,all,none,total,https://wordstat.yandex.ru/?region=all&view=table&words=создание%20mvp,result,use
+создание mvp продукта,mixed,164,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_creation_query,https://wordstat.yandex.ru/,result,use
+консультация по созданию mvp,commercial,108,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_creation_query,https://wordstat.yandex.ru/,form,use
+создание mvp для стартапа,mixed,58,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_creation_query,https://wordstat.yandex.ru/,situations,use
+услуги по созданию mvp,commercial,56,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_creation_query,https://wordstat.yandex.ru/,scope,use
+услуги по созданию mvp для стартапа,commercial,6,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_creation_query,https://wordstat.yandex.ru/,situations,use
+mvp цена,ambiguous,70,2026-11-29,2026-10-23/2026-11-21,all,all,none,total,https://wordstat.yandex.ru/?region=all&view=table&words=mvp%20цена,pricing,serp_intent_not_verified
+mvp стоимость,ambiguous,79,2026-11-29,2026-10-23/2026-11-21,all,all,none,total,https://wordstat.yandex.ru/?region=all&view=table&words=mvp%20стоимость,pricing,serp_intent_not_verified
+заказать mvp,commercial_hypothesis,20,2026-11-29,2026-10-28/2026-11-28,all,all,none,total_without_table,https://wordstat.yandex.ru/?region=all&view=table&words=заказать%20mvp,form,different_period
+вайбкодинг mvp,mixed,9,2026-11-29,2026-10-28/2026-11-28,all,all,none,total_without_table,https://wordstat.yandex.ru/?region=all&view=table&words=вайбкодинг%20mvp,implementation,secondary_different_period
+mvp,ambiguous,41830,2026-11-29,2026-10-23/2026-11-21,all,all,none,total,https://wordstat.yandex.ru/?region=all&view=table&words=mvp,none,exclude_as_traffic_estimate
+курсы по разработке mvp,educational,81,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,none,exclude
+обучение разработке mvp,educational,44,2026-11-29,2026-10-23/2026-11-21,all,all,none,row_of_development_query,https://wordstat.yandex.ru/,none,exclude

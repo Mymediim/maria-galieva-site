@@ -1,4 +1,5 @@
 ---
+const { showSettings = true } = Astro.props;
 const yandexMetrikaId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID ?? '';
 const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
 ---
@@ -21,9 +22,11 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
   </div>
 </aside>
 
-<button type="button" class="cookie-settings" data-cookie-settings hidden>
-  Настройки аналитики
-</button>
+{showSettings && (
+  <button type="button" class="cookie-settings" data-cookie-settings hidden>
+    Настройки аналитики
+  </button>
+)}
 
 <script is:inline>
   (() => {
@@ -31,12 +34,18 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
     if (!root) return;
 
     const storageKey = 'maria-galieva-analytics-consent';
+    let currentConsent = null;
+    try { currentConsent = localStorage.getItem(storageKey); } catch { /* Storage can be unavailable. */ }
+    const saveConsent = (value) => {
+      currentConsent = value;
+      try { localStorage.setItem(storageKey, value); } catch { /* Keep this page's explicit choice. */ }
+    };
     const yandexId = root.dataset.yandexId;
     const googleId = root.dataset.googleId;
     const settingsButton = document.querySelector('[data-cookie-settings]');
 
     const sendEvent = (eventName, params = {}) => {
-      if (localStorage.getItem(storageKey) !== 'accepted') return;
+      if (currentConsent !== 'accepted') return;
       if (yandexId && /^\d+$/.test(yandexId) && typeof window.ym === 'function') {
         window.ym(Number(yandexId), 'reachGoal', eventName, params);
       }
@@ -76,28 +85,28 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
       }
     };
 
-    const savedConsent = localStorage.getItem(storageKey);
+    const savedConsent = currentConsent;
     if (savedConsent === 'accepted') {
       loadAnalytics();
-      settingsButton.hidden = false;
-      return;
+      if (settingsButton) settingsButton.hidden = false;
+    } else if (savedConsent === 'declined') {
+      if (settingsButton) settingsButton.hidden = false;
     }
-    if (savedConsent === 'declined') settingsButton.hidden = false;
     else root.hidden = false;
 
     root.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
-      localStorage.setItem(storageKey, 'accepted');
+      saveConsent('accepted');
       root.hidden = true;
       loadAnalytics();
-      settingsButton.hidden = false;
+      if (settingsButton) settingsButton.hidden = false;
       sendEvent('analytics_consent_granted');
     });
 
     root.querySelector('[data-cookie-decline]')?.addEventListener('click', () => {
       const wasLoaded = root.dataset.analyticsLoaded === 'true';
-      localStorage.setItem(storageKey, 'declined');
+      saveConsent('declined');
       root.hidden = true;
-      settingsButton.hidden = false;
+      if (settingsButton) settingsButton.hidden = false;
       if (wasLoaded) window.location.reload();
     });
 
@@ -105,6 +114,19 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
       settingsButton.hidden = true;
       root.hidden = false;
       root.querySelector('[data-cookie-accept]')?.focus();
+    });
+
+    document.addEventListener('maria:form-success', (event) => {
+      if (event.detail?.service === 'site_enquiry') {
+        sendEvent('form_success', { service: 'site_enquiry' });
+        sendEvent('site_form_success', { service: 'site_enquiry' });
+        return;
+      }
+      if (event.detail?.service !== 'codex_practicum') return;
+      const tariff = ['Базовый', 'С сайтом', 'Для команды'].includes(event.detail.tariff)
+        ? event.detail.tariff : 'not_selected';
+      sendEvent('form_success', { service: 'codex_practicum', tariff });
+      sendEvent('practicum_form_success', { service: 'codex_practicum', tariff });
     });
 
     document.addEventListener('click', (event) => {
@@ -133,7 +155,7 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
     align-items: center;
     padding: 18px 20px;
     border: 1px solid rgba(255, 255, 255, .2);
-    border-radius: 10px;
+    border-radius: var(--card-radius, 10px);
     color: white;
     background: #102a43;
     box-shadow: 0 20px 55px rgba(16, 42, 67, .28);
@@ -141,34 +163,32 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
 
   .cookie-consent[hidden] { display: none; }
   .cookie-consent p { margin: 0; color: rgba(255, 255, 255, .78); font: 13px/1.5 Inter, "Segoe UI", Arial, sans-serif; }
-  .cookie-consent a { color: white; }
+  .cookie-consent a { color: white; text-decoration: underline; text-underline-offset: 3px; }
   .cookie-consent__actions { display: flex; gap: 8px; }
   .cookie-consent button {
     min-height: 42px;
     padding: 10px 14px;
-    border: 1px solid #de7d24;
-    border-radius: 5px;
+    border: 1px solid #f3a047;
+    border-radius: var(--button-radius, 6px);
     color: #102a43;
-    background: #f29d49;
+    background: #f3a047;
     font: 700 12px/1.2 Inter, "Segoe UI", Arial, sans-serif;
     cursor: pointer;
   }
   .cookie-consent .cookie-consent__secondary { color: white; background: transparent; border-color: rgba(255, 255, 255, .38); }
 
   .cookie-settings {
-    position: fixed;
-    left: 14px;
-    bottom: 14px;
-    z-index: 80;
-    min-height: 34px;
-    padding: 7px 10px;
-    border: 1px solid rgba(16, 42, 67, .3);
-    border-radius: 4px;
-    color: #102a43;
-    background: rgba(255, 255, 255, .94);
-    font: 600 11px/1.2 Inter, "Segoe UI", Arial, sans-serif;
+    display: block;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    border: 0;
+    color: #173b5e;
+    background: #fff;
+    font: 600 13px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(16, 42, 67, .12);
   }
 
   .cookie-settings[hidden] { display: none; }

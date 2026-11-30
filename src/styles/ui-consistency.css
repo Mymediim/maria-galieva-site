@@ -1,0 +1,11 @@
+/* Shared dimensions for equivalent actions and application controls. */
+html:root body :is(a.button,a.lc-button,a.tz-button,a.tz-secondary,button[type=submit]){box-sizing:border-box;font-size:15px!important;line-height:20px!important;min-height:48px!important;padding:14px 20px!important;gap:8px}
+html:root body .case-gallery a.myasorubka-teaser-link{font-size:13px!important;line-height:20px!important;min-height:44px!important;padding:12px 18px!important}
+html:root body .site-header .nav .mobile-header-cta{font-size:15px!important;min-height:48px!important}
+html:root body :is(.tz-contacts form,.case-callback-form,.contacts form) :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){box-sizing:border-box;width:100%;min-width:0;border:1px solid #a7b8c6!important;border-radius:6px!important;background:#fff!important;color:#102a43!important;font:400 16px/22px Inter,"Segoe UI",Arial,sans-serif!important;padding:12px 14px!important;min-height:48px!important}
+html:root body :is(.tz-contacts form,.case-callback-form,.contacts form) textarea{height:96px;min-height:96px!important;resize:vertical}
+html:root body :is(.tz-contacts form,.case-callback-form,.contacts form) label{font-size:15px;line-height:1.45;font-weight:600}
+html:root body :is(.tz-consent,.case-callback-consent,.consent){font-size:14px!important;line-height:1.6!important;font-weight:400!important}
+html:root body :is(.tz-contacts form,.case-callback-form,.contacts form) input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#102a43}
+html:root body .zoom-label{border-radius:var(--button-radius,6px)}
+html:root body .site-header{line-height:normal}

@@ -1,0 +1,29 @@
+---
+const related: Record<string, {href:string;label:string;description:string}[]> = {
+ '/cases/avtomatizaciya-rabochego-mesta-myasnika/': [
+  {href:'/uslugi/avtomatizaciya-biznes-processov/',label:'Аудит и автоматизация бизнес-процессов',description:'Если данные приходится переносить вручную и нужно изменить порядок работы.'},
+  {href:'/uslugi/razrabotka-tz/',label:'Разработка технического задания',description:'Если команде нужны сценарии и требования для реализации решения.'}],
+ '/cases/locapp-pervaya-versiya-prilozheniya/': [
+  {href:'/uslugi/razrabotka-mvp/',label:'Проектирование и запуск MVP',description:'Если нужно выбрать функции рабочей версии и довести продукт до первых тестов.'},
+  {href:'/uslugi/razrabotka-tz/',label:'Разработка технического задания',description:'Если нужны требования для оценки и работы вашей команды.'}],
+ '/cases/hmb-bank/': [{href:'/uslugi/razrabotka-tz/',label:'ТЗ и проектирование сайта',description:'Если материалы и требования нужно собрать в согласованный состав сайта.'}],
+ '/cases/banana-traders/': [
+  {href:'/uslugi/razrabotka-tz/',label:'Разработка технического задания',description:'Если нужно описать расчёты, роли и правила обновления данных.'},
+  {href:'/uslugi/razrabotka-mvp/',label:'Проектирование и запуск MVP',description:'Если нужно определить рабочую версию сервиса и подготовить её к проверке.'}],
+ '/cases/tactus/': [{href:'/uslugi/razrabotka-mvp/',label:'Проектирование и запуск MVP',description:'Если нужно уточнить сценарии и состав работ с учётом бюджета.'}],
+ '/cases/ommt/': [{href:'/uslugi/razrabotka-mvp/',label:'Проектирование и запуск MVP',description:'Если замысел шире бюджета и нужно выбрать функции для запуска.'}],
+ '/cases/artball/': [{href:'/uslugi/razrabotka-mvp/',label:'Проектирование и запуск MVP',description:'Если нужно превратить методику или контент в рабочее приложение.'}]
+};
+const links=related[Astro.url.pathname] ?? [];
+---
+{links.length>0 && <section class="related-services" aria-labelledby="related-services-heading"><div class="related-services-wrap"><h2 id="related-services-heading">Услуги для похожей задачи</h2><ul>{links.map(link=><li><a href={link.href} data-analytics-event="service_click" data-analytics-placement="case_related">{link.label}</a><p>{link.description}</p></li>)}</ul></div></section>}
+<style>
+ .related-services{background:#f3f6f9;color:#102a43;padding:48px 0}
+ .related-services-wrap{width:min(1180px,calc(100% - 80px));margin-inline:auto}
+ .related-services h2{font-size:clamp(25px,2.5vw,34px);line-height:1.2;margin:0 0 24px}
+ .related-services ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;list-style:disc;padding-left:20px;margin:0}
+ .related-services a{color:#102a43;font-size:18px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+ .related-services a:hover{color:#a55314}.related-services a:focus-visible{outline:3px solid #a55314;outline-offset:4px}
+ .related-services p{font-size:16px;line-height:1.6;color:#536778;margin:10px 0 0}
+ @media(max-width:760px){.related-services{padding:36px 0}.related-services-wrap{width:calc(100% - 40px)}.related-services ul{grid-template-columns:minmax(0,1fr)}}
+</style>

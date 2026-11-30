@@ -16,7 +16,8 @@
     "verify:seo:open": "node scripts/verify-seo-build.mjs open"
   },
   "dependencies": {
-    "astro": "^7.3.3"
+    "astro": "^7.3.3",
+    "lucide-static": "1.84.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",

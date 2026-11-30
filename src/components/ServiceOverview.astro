@@ -1,0 +1,19 @@
+---
+interface Props {kind:'tz'|'automation'|'mvp'}
+const {kind}=Astro.props;
+const information={
+ tz:{audience:'Для заказчика сайта, приложения или веб-сервиса, которому нужны требования для команды.',result:'Сценарии, схема процесса или простые прототипы экранов и техническое задание.',price:'Базовое проектирование — от 50 000 ₽; сложное — от 100 000 ₽. Разработка оплачивается отдельно.',time:'Базовый проект — до 1 месяца; сложный — до 2 месяцев. Объём согласуем до старта.',links:[{href:'/uslugi/razrabotka-mvp/',label:'Если нужна реализация — разработка MVP'}]},
+ automation:{audience:'Для руководителя, у которого повторяются ручные операции, ошибки или задержки между участниками процесса.',result:'После аудита — схема процесса «до — после» и выбранные изменения. Внедрение — отдельный этап.',price:'Аудит — 5 000 ₽/час. Объём часов согласуем; внедрение оценивается отдельно.',time:'Срок определяем после разбора процесса и согласования объёма аудита или внедрения.',links:[{href:'/uslugi/razrabotka-tz/',label:'Если нужны требования для команды — разработка ТЗ'},{href:'/uslugi/razrabotka-mvp/',label:'Если нужен новый сервис — разработка MVP'}]},
+ mvp:{audience:'Для основателя или руководителя, которому нужна рабочая версия приложения или сервиса для проверки гипотез.',result:'После проектирования — состав MVP, сценарии и требования. После реализации — рабочая версия с согласованными функциями.',price:'Проектирование — от 75 000 ₽. Реализация на вайбкоде — ориентировочно 150 000–300 000 ₽ отдельным этапом.',time:'Ориентир реализации на вайбкоде — 20–30 рабочих часов для подходящего объёма. Срок и состав согласуем до старта.',links:[]}
+};
+const item=information[kind];
+---
+<section class="service-overview tz-wrap" aria-labelledby="service-overview-heading"><h2 id="service-overview-heading">Коротко об услуге</h2><dl><div><dt>Кому подходит</dt><dd>{item.audience}</dd></div><div><dt>Результат</dt><dd>{item.result}</dd></div><div><dt>Стоимость</dt><dd>{item.price}</dd></div><div><dt>Срок</dt><dd>{item.time}</dd></div><div><dt>Формат</dt><dd>Работаю онлайн по всему миру. Время встреч согласуем с учётом часовых поясов.</dd></div></dl>{item.links.length>0 && <ul>{item.links.map(link=><li><a href={link.href} data-analytics-event="service_click" data-analytics-placement="service_overview">{link.label}</a></li>)}</ul>}</section>
+<style>
+ .service-overview{padding-block:16px 56px;color:#102a43}.service-overview h2{font-size:clamp(25px,2.5vw,34px);line-height:1.2;margin:0 0 24px}
+ .service-overview dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin:0}.service-overview dl>div{min-width:0;border-top:1px solid #d5dfe7;padding-top:16px}
+ .service-overview dt{font-size:17px;font-weight:700;margin-bottom:8px}.service-overview dd{margin:0;color:#536778;font-size:16px;line-height:1.65}
+ .service-overview ul{padding-left:20px;margin:24px 0 0;list-style:disc}.service-overview li+li{margin-top:12px}.service-overview a{font-size:16px;line-height:1.6;color:#102a43;text-decoration:underline;text-underline-offset:4px}
+ .service-overview a:hover{color:#a55314}.service-overview a:focus-visible{outline:3px solid #a55314;outline-offset:4px}
+ @media(max-width:760px){.service-overview{padding-block:8px 36px}.service-overview dl{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
