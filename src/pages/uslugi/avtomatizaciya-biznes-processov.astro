@@ -1,6 +1,7 @@
 ---
 import CaseSiteChrome from '../../components/CaseSiteChrome.astro';
 import CookieConsent from '../../components/CookieConsent.astro';
+import ServiceOverview from '../../components/ServiceOverview.astro';
 import source from '../../../prototype-desktop.html?raw';
 import desktop from '../../../desktop-design.css?raw';
 import '../../styles/button-shape.css';
@@ -11,7 +12,7 @@ const description = 'Аудит и оптимизация бизнес-проц�
 const canonical = 'https://maria-galieva.ru/uslugi/avtomatizaciya-biznes-processov/';
 const serviceSchema = {
  '@context': 'https://schema.org', '@graph': [
-  { '@type': 'Service', '@id': canonical + '#service', name: 'Аудит и автоматизация бизнес-процессов', description, url: canonical,
+  { '@type': 'Service', '@id': canonical + '#service', name: 'Аудит и автоматизация бизнес-процессов', description, url: canonical, areaServed: 'Worldwide',
     serviceType: 'Аудит, оптимизация и внедрение автоматизации бизнес-процессов',
     provider: { '@type': 'Person', '@id': 'https://maria-galieva.ru/#maria-galieva', name: 'Мария Галиева', url: 'https://maria-galieva.ru/' },
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Этапы работы', itemListElement: [
@@ -35,10 +36,21 @@ const faq = [["Что входит в аудит бизнес-процессов
 const transformation = [["Этапы и последовательность действий", "Предлагаемая последовательность работы"], ["Участники и фактическое распределение задач", "Понятные зоны ответственности"], ["Документы, формы и используемые системы", "Изменённые формы и подходящие инструменты"], ["Передача информации между сотрудниками", "Новая цепочка передачи и обработки данных"], ["Задержки, повторные действия и лишние согласования", "Изменения, устраняющие причины проблем"]];
 const implementationOptions = [["Процессы и формы", "Убираем лишние этапы, меняем документы и передачу информации."], ["Системы и разработка", "Настраиваем обмен данными, создаём интерфейс или приложение."], ["ИИ и обучение", "Подключаем ИИ или обучаем сотрудников работе с агентскими инструментами."]];
 ---
-<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content={import.meta.env.PUBLIC_SITE_INDEXING === 'true' ? 'index, follow' : 'noindex, nofollow'}/><link rel="canonical" href={canonical}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content="https://maria-galieva.ru/maria-social-1200x630.webp"/><meta name="twitter:card" content="summary_large_image"/><script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}/><style is:global set:html={galleryStyles}/></head>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><meta name="robots" content={import.meta.env.PUBLIC_SITE_INDEXING === 'true' ? 'index, follow' : 'noindex, nofollow'}/><link rel="canonical" href={canonical}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content="https://maria-galieva.ru/maria-social-1200x630.webp"/><meta name="twitter:card" content="summary_large_image"/><script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}/><style is:global set:html={galleryStyles}/><meta property="og:locale" content="ru_RU" />
+<meta property="og:site_name" content="Мария Галиева" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Мария Галиева — продуктовый консультант" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content="https://maria-galieva.ru/maria-social-1200x630.webp" />
+<meta name="twitter:image:alt" content="Мария Галиева — продуктовый консультант" />
+</head>
 <body class="tz-page automation-page"><a class="tz-skip" href="#main">К содержанию</a><CaseSiteChrome part="header" application/>
 <main id="main" class="tz-main automation-main">
 <section class="tz-wrap tz-hero"><div><h1>Аудит и <em>автоматизация бизнес-процессов</em></h1><p class="tz-hero-subtitle">Аудит — схема процесса «до — после». Внедрение — разработка и запуск выбранного решения с вашей командой или привлечёнными специалистами.</p><a class="tz-button" href="#contacts" data-package="">Обсудить мой процесс</a></div><div class="au-hero-art" aria-hidden="true"><div class="au-art-halo"></div><div class="au-art-sheet"><div class="au-art-toolbar"><i></i><i></i><i></i></div><div class="au-art-flow"><span></span><i></i><span></span><i></i><span></span></div><div class="au-art-branches"><span></span><span></span></div><div class="au-art-flow au-art-flow-after"><span></span><i></i><span></span><i></i><span></span></div></div><div class="au-art-check"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></div></div></section>
+<ServiceOverview kind="automation" />
+
 <section class="tz-section tz-soft" id="audience"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">01 / Задачи</span><h2>С чем можно прийти</h2></div><div class="tz-grid tz-situations">{situations.map(([heading,text])=><article><h3>{heading}</h3><p>{text}</p></article>)}</div></div></section>
 <section class="tz-section" id="result"><div class="tz-wrap"><div class="tz-section-head"><span class="tz-kicker">02 / Результат</span><h2>2 этапа: от схемы к запуску</h2></div>
 <div class="au-stage-grid"><article class="au-audit"><header class="au-stage-heading"><span class="au-stage-number">1</span><div><h3>Аудит и проектирование изменений</h3><p>Разбираю процесс вместе с руководителем и участниками. Фиксирую, как работа устроена сейчас, и предлагаю, как её изменить.</p></div></header>

@@ -3,6 +3,7 @@ import '../styles/button-shape.css';
 import '../../desktop-design.css';
 import CaseSiteChrome from '../components/CaseSiteChrome.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import PublicProfiles from '../components/PublicProfiles.astro';
 import prototypeSource from '../../prototype-desktop.html?raw';
 
 const baseStyles = prototypeSource.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
@@ -65,11 +66,12 @@ const pageContent = originalBody
           email: 'mailto:hello@it-production.dev',
           image: siteUrl ? `${siteUrl}/maria-hero-900.webp` : undefined,
           url: canonicalUrl || undefined,
-          sameAs: ['https://t.me/Mediim'],
+          sameAs: ["https://t.me/Mediim","https://www.linkedin.com/in/mediim/","https://tenchat.ru/1879594","https://setka.ru/users/9e4a16c4-0343-4940-9e8a-27f8e8bae50e","https://www.facebook.com/mymediim"],
           worksFor: {
             '@type': 'Organization',
             name: 'IT Production',
             url: 'https://it-production.dev/',
+            sameAs: ['https://t.me/nocodepro_blog', 'https://www.linkedin.com/company/it-production-ru/', 'https://www.youtube.com/@IT_Production_Ru', 'https://rutube.ru/channel/45915656/'],
           },
         },
       })}
@@ -79,6 +81,7 @@ const pageContent = originalBody
   <body>
     <CaseSiteChrome part="header" />
     <Fragment set:html={pageContent} />
+    <PublicProfiles />
     <CaseSiteChrome part="footer" />
     <CookieConsent />
     <script>import '../scripts/cases-carousel';</script>

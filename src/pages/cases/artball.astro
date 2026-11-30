@@ -12,7 +12,7 @@ const decisions = [
  {title:'Геймификация под бюджет',text:'Предложила кубок и прогресс как способ поддержать интерес детей к занятиям. Выбрала простую механику, чтобы обойтись без дорогой игровой разработки.'},
  {title:'Без лишней разработки',text:'Видео разместили на YouTube вместо разработки своего плеера. Готовая программа не требовала кабинета администратора — на его создание клиенту не пришлось тратиться.'},
 ];
-const schema = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: 'Приложение Artball с нуля', description, url: canonical, mainEntityOfPage: canonical, inLanguage: 'ru-RU', image: 'https://maria-galieva.ru/cases/artball/cover.jpg', author: { '@type': 'Person', name: 'Мария Галиева', url: 'https://maria-galieva.ru/' } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://maria-galieva.ru/' }, { '@type': 'ListItem', position: 2, name: 'Artball', item: canonical }] }] };
+const schema = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', datePublished: '2026-11-26', headline: 'Приложение Artball с нуля', description, url: canonical, mainEntityOfPage: canonical, inLanguage: 'ru-RU', image: 'https://maria-galieva.ru/cases/artball/cover.jpg', author: { '@type': 'Person', '@id': 'https://maria-galieva.ru/#maria-galieva', name: 'Мария Галиева', url: 'https://maria-galieva.ru/' } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://maria-galieva.ru/' }, { '@type': 'ListItem', position: 2, name: 'Artball', item: canonical }] }] };
 ---
 <!doctype html>
 <html lang="ru">
