@@ -123,7 +123,7 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
         return;
       }
       if (event.detail?.service !== 'codex_practicum') return;
-      const tariff = ['Базовый', 'С сайтом', 'Для команды'].includes(event.detail.tariff)
+      const tariff = ['1 занятие', '3 занятия', '4 занятия + сайт'].includes(event.detail.tariff)
         ? event.detail.tariff : 'not_selected';
       sendEvent('form_success', { service: 'codex_practicum', tariff });
       sendEvent('practicum_form_success', { service: 'codex_practicum', tariff });

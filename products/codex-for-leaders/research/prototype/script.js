@@ -143,6 +143,7 @@ render(0);
 const applicationForm = document.querySelector('#question-form');
 const submitApplication = applicationForm.querySelector('button[type="submit"]');
 const applicationStatus = document.querySelector('#application-status');
+const applicationSuccess = document.querySelector('#application-success');
 const tariffSelect = document.querySelector('#application-tariff');
 
 const sourceField = applicationForm.elements.namedItem('source');
@@ -151,6 +152,8 @@ let formOpenedAt = Math.floor(Date.now() / 1000);
 
 document.querySelectorAll('[data-application-source]').forEach((link) => {
   link.addEventListener('click', () => {
+    applicationSuccess.hidden = true;
+    applicationForm.hidden = false;
     sourceField.value = link.dataset.applicationSource;
     tariffSelect.value = link.dataset.tariff ?? '';
   });
@@ -172,18 +175,51 @@ applicationForm.addEventListener('submit', async (event) => {
   }
 
   const fields = new FormData(applicationForm);
-  if (fields.get('privacy_consent') !== '1' || fields.get('privacy_consent_version') !== '2026-11-25') {
+  if (fields.get('privacy_consent') !== '1' || fields.get('privacy_consent_version') !== '2026-12-04') {
     showApplicationStatus('Подтвердите отдельное согласие на обработку данных заявки.');
     return;
   }
 
-  for (const field of ['name', 'email', 'message']) {
-    const value = String(fields.get(field) ?? '').trim();
-    if (!value) {
-      showApplicationStatus('Заполните имя, почту и описание задачи.');
-      return;
-    }
-    fields.set(field, value);
+  const name = String(fields.get('name') ?? '').trim();
+  const contact = String(fields.get('contact') ?? '').trim();
+  const message = String(fields.get('message') ?? '').trim();
+  if (!name || name.length > 100) {
+    showApplicationStatus('Укажите ваше имя.');
+    return;
+  }
+  if (contact.length > 254 || /[\r\n]/.test(contact)) {
+    showApplicationStatus('Укажите Telegram или email в 1 строке.');
+    return;
+  }
+  if (message.length > 2000) {
+    showApplicationStatus('Сократите описание задачи до 2000 символов.');
+    return;
+  }
+  fields.set('name', name);
+  fields.set('contact', contact);
+  const phone = String(fields.get('phone') ?? '').trim();
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (!/^\+?[0-9 ()-]+$/.test(phone) || phoneDigits.length < 10 || phoneDigits.length > 15) {
+    showApplicationStatus('Укажите телефон с кодом страны, например +7 999 123-45-67.');
+    return;
+  }
+  fields.set('phone', phone);
+  const applicationMessage = [
+    'Заявка: ИИ-практикум.',
+    'Имя: ' + name,
+    'Телефон: ' + phone,
+    contact ? 'Telegram или email: ' + contact : '',
+    'Пакет: ' + (String(fields.get('tariff') ?? '').trim() || 'Помогите выбрать'),
+    message ? 'Задача: ' + message : '',
+    'Источник: ' + String(fields.get('source') ?? 'Форма заявки'),
+  ].filter(Boolean).join('\n');
+  fields.set('message', applicationMessage);
+  // Reuse the known common CF7 contract; no dummy email or server mail-template changes.
+  if (contactFormId === '7') {
+    fields.set('your-name', name);
+    fields.set('your-phone', phone);
+    fields.set('textarea', applicationMessage);
+    fields.set('acceptance-559', '1');
   }
 
   if (contactFormId) {
@@ -214,7 +250,7 @@ applicationForm.addEventListener('submit', async (event) => {
 
     // Read the submitted tariff before reset; never include contact fields.
     const submittedTariff = String(fields.get('tariff') ?? '');
-    const tariff = ['Базовый', 'С сайтом', 'Для команды'].includes(submittedTariff)
+    const tariff = ['1 занятие', '3 занятия', '4 занятия + сайт'].includes(submittedTariff)
       ? submittedTariff : 'not_selected';
     document.dispatchEvent(new CustomEvent('maria:form-success', {
       detail: { service: 'codex_practicum', tariff },
@@ -223,10 +259,27 @@ applicationForm.addEventListener('submit', async (event) => {
     applicationForm.reset();
     formOpenedAt = Math.floor(Date.now() / 1000);
     showApplicationStatus('Заявка отправлена');
+    applicationForm.hidden = true;
+    applicationSuccess.hidden = false;
+    applicationSuccess.focus();
   } catch {
     showApplicationStatus('Не удалось подтвердить отправку. Попробуйте снова или напишите в Telegram.');
   } finally {
     submitApplication.disabled = false;
     submitApplication.textContent = 'Отправить заявку';
   }
+});
+
+// Keep the anchor's native new-tab navigation while downloading a second copy.
+document.querySelectorAll('[data-offer-preview]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const downloadLink = document.createElement('a');
+    downloadLink.href = link.href;
+    downloadLink.download = link.href.split('/').pop();
+    downloadLink.hidden = true;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+  });
 });
