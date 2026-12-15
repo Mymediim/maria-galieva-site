@@ -250,7 +250,7 @@ applicationForm.addEventListener('submit', async (event) => {
 
     // Read the submitted tariff before reset; never include contact fields.
     const submittedTariff = String(fields.get('tariff') ?? '');
-    const tariff = ['1 занятие', '3 занятия', '4 занятия + сайт'].includes(submittedTariff)
+    const tariff = ['Пробный урок', '1 занятие', '3 занятия', '4 занятия + сайт'].includes(submittedTariff)
       ? submittedTariff : 'not_selected';
     document.dispatchEvent(new CustomEvent('maria:form-success', {
       detail: { service: 'codex_practicum', tariff },

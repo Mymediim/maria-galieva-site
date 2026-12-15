@@ -116,23 +116,44 @@ const googleAnalyticsId = import.meta.env.PUBLIC_GA_ID ?? '';
       root.querySelector('[data-cookie-accept]')?.focus();
     });
 
+    const serviceGoals = new Map([
+      ['/uslugi/razrabotka-tz', 'service_tz_success'],
+      ['/uslugi/avtomatizaciya-biznes-processov', 'service_automation_success'],
+      ['/uslugi/razrabotka-mvp', 'service_mvp_success'],
+    ]);
+    const tariffGoals = new Map([
+      ['Пробный урок', 'practicum_trial_success'],
+      ['1 занятие', 'practicum_package_1_success'],
+      ['3 занятия', 'practicum_package_3_success'],
+      ['4 занятия + сайт', 'practicum_package_4_success'],
+    ]);
     document.addEventListener('maria:form-success', (event) => {
       if (event.detail?.service === 'site_enquiry') {
         sendEvent('form_success', { service: 'site_enquiry' });
         sendEvent('site_form_success', { service: 'site_enquiry' });
+        const goal = serviceGoals.get(window.location?.pathname?.replace(/\/$/, ''));
+        if (goal) sendEvent(goal);
         return;
       }
       if (event.detail?.service !== 'codex_practicum') return;
-      const tariff = ['1 занятие', '3 занятия', '4 занятия + сайт'].includes(event.detail.tariff)
-        ? event.detail.tariff : 'not_selected';
+      const goal = tariffGoals.get(event.detail.tariff);
+      const tariff = goal ? event.detail.tariff : 'not_selected';
       sendEvent('form_success', { service: 'codex_practicum', tariff });
       sendEvent('practicum_form_success', { service: 'codex_practicum', tariff });
+      if (goal) sendEvent(goal);
     });
 
     document.addEventListener('click', (event) => {
-      const link = event.target.closest('[data-analytics-event]');
+      const link = event.target.closest('[data-analytics-event], a[href]');
       if (!link) return;
-      sendEvent(link.dataset.analyticsEvent, {
+      let eventName = link.dataset.analyticsEvent;
+      if (!eventName) {
+        const href = link.getAttribute('href');
+        if (href === 'https://t.me/Mediim') eventName = 'telegram_click';
+        else if (href?.startsWith('mailto:')) eventName = 'email_click';
+        else return;
+      }
+      sendEvent(eventName, {
         placement: link.dataset.analyticsPlacement || 'unknown',
         case_name: link.dataset.analyticsCaseName || undefined,
       });
