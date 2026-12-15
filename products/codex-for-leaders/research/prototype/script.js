@@ -40,20 +40,52 @@ controls.addEventListener('keydown', event => {
   showEffect(currentSlide + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 
-let swipeStart;
-effects.addEventListener('touchstart', event => {
-  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-effects.addEventListener('touchcancel', () => { swipeStart = null; });
-effects.addEventListener('touchend', event => {
-  if (!swipeStart) return;
-  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
-  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
-  swipeStart = null;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-    showEffect(currentSlide + (dx < 0 ? 1 : -1));
+function enableSwipe(target, move) {
+  let swipeStart;
+  target.addEventListener('touchstart', event => {
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  target.addEventListener('touchcancel', () => { swipeStart = null; });
+  target.addEventListener('touchend', event => {
+    if (!swipeStart) return;
+    const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+    const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      move(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
+enableSwipe(effects, delta => showEffect(currentSlide + delta));
+
+const program = document.querySelector('.course-gallery');
+if (program) {
+  const picker = program.querySelector('.case-gallery-nav');
+  const buttons = [...picker.querySelectorAll('button')];
+  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let active = 0;
+  function showLesson(index) {
+    active = (index + panels.length) % panels.length;
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === active));
+      panels[i].hidden = i !== active;
+    });
   }
-}, { passive: true });
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => showLesson(i));
+    button.addEventListener('keydown', event => {
+      const keys = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: panels.length - 1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      showLesson(keys[event.key]);
+      buttons[active].focus();
+    });
+  });
+  enableSwipe(program.querySelector('.course-panels'), delta => showLesson(active + delta));
+  showLesson(0);
+  picker.hidden = false;
+}
 
 const applicationForm = document.querySelector('#question-form');
 const submitApplication = applicationForm.querySelector('button[type="submit"]');
