@@ -243,6 +243,32 @@ h3{font-size:var(--type-h3);line-height:1.25;letter-spacing:-.02em}
 .nav .small-button:hover{background:var(--site-accent-text,#a55314);border-color:var(--site-accent-text,#a55314)}
 .nav .small-button:focus-visible{outline:3px solid var(--site-accent-text,#a55314)}
 
+/* Keep the 3 choices comparable at a glance. */
+.tariff-comparison .tariff-card{padding:clamp(20px,2vw,30px)}
+.tariff-comparison .tariff-card h3{margin:0 0 6px;font-size:clamp(20px,1.65vw,24px);line-height:1.2}
+.tariff-comparison .tariff-format{margin:0 0 18px;font-size:16px;line-height:1.4}
+.tariff-comparison .tariff-price-block{margin:0 0 16px;min-height:0}
+.tariff-comparison .tariff-saving{margin:5px 0 0;font-size:14px}
+.tariff-comparison .tariff-description{min-height:0;margin:0;line-height:1.5;color:var(--ink)}
+.tariff-comparison .tariff-card-actions{padding-top:22px}
+@media(min-width:900px){
+  .tariff-comparison .tariff-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:16px;grid-template-rows:auto auto auto auto auto;row-gap:0}
+  .tariff-comparison .tariff-card{display:grid;grid-template-rows:subgrid;grid-row:span 5}
+  .tariff-comparison .tariff-price{font-size:clamp(28px,2.5vw,36px)}
+  .tariff-comparison .tariff-card-actions{align-self:end}
+}
+@media(max-width:899px){
+  .tariff-comparison .tariff-card{display:grid;grid-template-columns:1fr auto;column-gap:12px}
+  .tariff-comparison .tariff-price-block{grid-column:2;grid-row:1/3;align-self:start}
+  .tariff-comparison .tariff-description,.tariff-comparison .tariff-card-actions{grid-column:1/-1}
+  .tariff-comparison .tariff-price{font-size:28px}
+}
+@media(max-width:530px){
+  .tariff-comparison .tariff-card{display:flex}
+  .tariff-comparison .tariff-format{margin-bottom:12px}
+  .tariff-comparison .tariff-price-block{margin-bottom:12px}
+  .tariff-comparison .tariff-card-actions{padding-top:16px}
+}
 #program h2{margin:0;text-wrap:balance}
 .course-intro{margin:12px 0 24px;line-height:1.5}
 .course-gallery .case-gallery-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
