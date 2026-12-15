@@ -342,13 +342,33 @@ em,.lesson-number,.contact-link{color:var(--site-accent-text,#a55314)}
 .trial-start h2 {margin:0 0 18px}
 .trial-lead {margin:0}
 .trial-info {margin:12px 0 22px; color:#536778}
-.trial-payment {display:grid; grid-template-columns:144px 1fr auto; align-items:center; gap:30px; margin-top:40px; padding:clamp(16px,3vw,32px); background:#fff; border-radius:var(--panel-radius)}
+.trial-payment {
+  display:grid;
+  grid-template-columns:144px 1fr auto;
+  align-items:center;
+  gap:30px;
+  margin-top:40px;
+  padding:clamp(16px,3vw,32px);
+  border-radius:var(--panel-radius);
+  background:
+    linear-gradient(to right, transparent 50%, #e4edf4 82%),
+    #e4edf4 linear-gradient(115deg, transparent 20%, var(--light) 36%, #fff 44%, transparent 62%) 50% 50% / 230% 100%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .trial-payment {animation:payment-sheen 3s ease-in-out infinite alternate}
+  .trial-payment:is(:hover,:focus-within) {animation-play-state:paused}
+}
+@keyframes payment-sheen {
+  from {background-position:0% 50%}
+  to {background-position:100% 50%}
+}
 .trial-payment::before {content:""; aspect-ratio:8/5; background:url('./payment-card.webp') center/contain no-repeat; transform:rotate(6deg)}
 .trial-payment h3 {margin:0 0 8px}
 .trial-payment p {margin:0; color:#536778}
 .trial-payment strong {color:var(--ink)}
 @media(max-width:850px) {
   .trial-payment {grid-template-columns:100px 1fr; gap:18px}
+  .trial-payment {background-image:linear-gradient(transparent 45%, #e4edf4 76%), linear-gradient(115deg, transparent 20%, #fff 44%, transparent 62%)}
   .trial-payment > div:first-child {grid-column:1/-1; grid-row:1}
   .trial-action {justify-self:start}
 }
