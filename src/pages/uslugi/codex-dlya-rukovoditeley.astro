@@ -9,8 +9,8 @@ const route = '/uslugi/codex-dlya-rukovoditeley/';
 const siteUrl = (import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.origin ?? '').replace(/\/$/, '');
 const canonical = siteUrl + route;
 const indexable = import.meta.env.PUBLIC_SITE_INDEXING === 'true' && Boolean(siteUrl);
-const title = 'Обучение Codex для руководителей и предпринимателей — Мария Галиева';
-const description = '3 индивидуальных занятия в Zoom на задачах вашего бизнеса. Настройте Codex, установите 30+ навыков и автоматизируйте рабочий процесс.';
+const title = 'Искусственный интеллект для руководителей — индивидуальное обучение';
+const description = 'Индивидуальные занятия для тех, кто принимает решения в компании. На задачах своей компании вы научитесь давать ИИ задания, проверять результат и автоматизировать рутину.';
 const socialImage = siteUrl + '/maria-social-1200x630.webp';
 const formId = 7;
 const formEndpoint = `https://it-production.dev/wp-json/contact-form-7/v1/contact-forms/${formId}/feedback`;
@@ -28,7 +28,7 @@ const schema = {
       '@type': 'Course',
       '@id': canonical + '#course',
       url: canonical,
-      name: 'ChatGPT и Codex для предпринимателей и руководителей',
+      name: 'Искусственный интеллект для руководителей',
       description,
       inLanguage: 'ru',
       provider: { '@type': 'Person', '@id': siteUrl + '/#maria-galieva', name: 'Мария Галиева', url: siteUrl + '/' },
@@ -42,7 +42,7 @@ const schema = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Главная', item: siteUrl + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Практикум по Codex', item: canonical },
+        { '@type': 'ListItem', position: 2, name: 'Искусственный интеллект для руководителей', item: canonical },
       ],
     },
   ],
@@ -76,7 +76,7 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   </head>
   <body>
-    <CaseSiteChrome part="header" application />
+    <CaseSiteChrome part="header" application trialLesson />
     <Fragment set:html={body} />
     <CaseSiteChrome part="footer" compactFooter />
     <CookieConsent />

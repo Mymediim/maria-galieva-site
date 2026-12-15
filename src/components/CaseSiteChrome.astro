@@ -10,9 +10,11 @@ import desktopStyles from '../../desktop-design.css?raw';
 interface Props {
   part: 'header' | 'footer';
   application?: boolean;
+  trialLesson?: boolean;
+  prominentName?: boolean;
   compactFooter?: boolean;
 }
-const { part, application = false } = Astro.props;
+const { part, application = false, trialLesson = false, prominentName = false } = Astro.props;
 const hasCaseCallback = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/cases/');
 const baseStyles = prototypeSource.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
 let markup = part === 'header'
@@ -33,7 +35,9 @@ if (part === 'header') {
   if (application) {
     markup = markup.replace(
       /<a class="header-cta site-primary-cta"[^>]*>[^<]*<\/a>/,
-      '<a class="header-cta site-primary-cta" href="#contacts" data-application-source="Меню">Оставить заявку</a>',
+      trialLesson
+        ? '<a class="header-cta site-primary-cta" href="#contacts" data-application-source="Меню" data-tariff="Пробный урок">Пробный урок</a>'
+        : '<a class="header-cta site-primary-cta" href="#contacts" data-application-source="Меню">Оставить заявку</a>',
     );
   }
   const headerAction = markup.match(/<a class="header-cta site-primary-cta"[^>]*>[^<]*<\/a>/)?.[0];
@@ -43,7 +47,8 @@ if (part === 'header') {
   }
 
 }
-const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } }`;
+const nameStyles = prominentName ? '.site-header .wordmark { font-size: 24px; } @media(max-width:700px) { .site-header .wordmark { font-size: 22px; } }' : '';
+const styles = `@scope (.site-chrome) { ${baseStyles.replaceAll(':root', ':scope')} ${desktopStyles.replaceAll(':root', ':scope')} .reveal { opacity: 1; transform: none; } ${nameStyles} }`;
 ---
 {part === 'header' && <style is:global set:html={styles} />}
 {part === 'footer' && <RelatedServices />}
