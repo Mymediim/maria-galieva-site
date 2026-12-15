@@ -64,27 +64,108 @@
 </div></section>
 
   <section class="section soft" id="possibilities" aria-labelledby="possibilities-title"><div class="wrap">
-<h2 id="possibilities-title">А что, так можно было?</h2>
-<div class="scenario-toolbar">
-  <div class="scenario-picker"><label for="scenario-select">Выбрать задачу</label><select id="scenario-select"><option value="0">Разработать новую страницу на сайте</option><option value="1">Разобрать итоги созвона</option><option value="2">Обновить цены в 3 000 строках Excel</option><option value="3">Подготовить КП новому клиенту</option><option value="4">Ответить на отзывы</option><option value="5">Подготовить посты на неделю</option><option value="6">Написать страницу услуги с голоса</option><option value="7">Найти условия в папке с договорами</option><option value="8">Найти счета без актов</option><option value="9">Найти дубли в каталоге</option></select></div>
-  <div class="slider-controls"><button id="prev" type="button" aria-label="Предыдущая задача">‹</button><span id="count">1 из 10</span><button id="next" type="button" aria-label="Следующая задача">›</button></div>
+<div class="effects-heading">
+  <div>
+    <h2 id="possibilities-title">Примеры применения нейросетей в бизнесе</h2>
+    <p>На практикуме вы настроите помощника для своей задачи и научитесь менять его инструкции самостоятельно.</p>
+  </div>
+  <div class="slider-controls" hidden>
+    <button type="button" aria-label="Предыдущий пример"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 18-6-6 6-6" /> </svg></button>
+    <span>1 из 10</span>
+    <button type="button" aria-label="Следующий пример"><svg aria-hidden="true" focusable="false" class="site-icon lucide lucide-chevron-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button>
+  </div>
 </div>
-<div class="scenario-method" style="margin:24px 0;font-size:14px;line-height:1.6;color:#102a43">
-  <p><strong>Учебные примеры расчёта.</strong> Время, частота задач и суммы ниже — условные ориентиры, а не измеренные результаты клиентов или прогноз вашего результата.</p>
-  <details><summary style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Как получены суммы и что учесть</summary>
-    <p>Для повторяющихся задач используем условную стоимость часа 1 000 ₽. Формула: (время вручную − время с ИИ) × количество задач в месяц × 1 000 ₽ / час. Минуты переводим в часы, сумму округляем до 1 ₽. Например, итоги созвона: (60 − 15) / 60 × 8 × 1 000 = 6 000 ₽ в месяц.</p>
-    <p>В примере с новой страницей 25 000 ₽ — условный бюджет дизайна и вёрстки у подрядчика, а 5–6 часов — ориентир самостоятельной работы с готовыми материалами. Эти величины нельзя напрямую вычитать друг из друга.</p>
-    <p>Денежная оценка высвобождённого времени не равна сокращению расходов или росту дохода. Реальный эффект зависит от вашей задачи, качества исходных материалов и проверки результата. Отдельно учитывайте первоначальную настройку, обучение, дополнительную проверку и доработки, оплату подписок и других инструментов; их стоимость в суммы не включена. Перед внедрением сравните полное время и затраты на своей задаче.</p>
-  </details>
-</div>
-<div class="scenario-metrics" aria-live="polite" aria-atomic="true">
-  <div class="scenario-intro"><h3 id="scenario-title">Разработать новую страницу на сайте</h3>
-  <p class="scenario-task" id="scenario-task">Добавить страницу услуги на существующий сайт в его стиле</p></div>
-  <dl class="scenario-comparison">
-    <div class="scenario-metric"><dt>Раньше</dt><dd><strong id="before-value">Около 1 недели</strong><span id="before-detail">Дизайнер готовит макет, разработчик верстает страницу и добавляет её на сайт.</span></dd></div>
-    <div class="scenario-metric"><dt>Сейчас с ИИ</dt><dd><strong id="after-value">1 день · 5–6 ч</strong><span id="after-detail">Помощник собирает страницу из ваших материалов. Вы проверяете её на телефоне и компьютере и публикуете.</span></dd></div>
-    <div class="scenario-metric scenario-impact"><dt>Расчётный ориентир</dt><dd><strong id="impact-value">≈ 25 000 ₽</strong><span id="impact-detail">Ориентир за дизайн и вёрстку 1 страницы у подрядчика.</span></dd></div>
-  </dl>
+<div class="business-effects" aria-live="polite" aria-atomic="true">
+  <article>
+    <div class="effect-copy">
+      <h3>Управление компанией</h3>
+      <h4>Финансовый дашборд</h4>
+      <p>Соберите прогноз по выпискам и графику платежей. Укажите, за сколько дней предупредить вас о нехватке денег.</p>
+      <p><strong>Вы заранее видите кассовый разрыв</strong>До зарплаты 10 дней, а по прогнозу не хватает 80 000 ₽. Есть время договориться с клиентом об авансе.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/finance.svg" alt="Прогноз остатка на счетах с кассовым разрывом 15 декабря" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Сайт компании</h3>
+      <h4>Сайт, который вы ведёте сами</h4>
+      <p>Опишите, что изменить на сайте. Нейросеть поможет добавить услугу, обновить цены или опубликовать кейс.</p>
+      <p><strong>Запуск продаж не зависит от графика подрядчика</strong>Подрядчик освободится через 3 дня. По готовому шаблону вы можете опубликовать страницу услуги уже сегодня.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/site.svg" alt="Страница грузоперевозок с маршрутом Москва — Казань — Пермь и расчётом доставки" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Операционная работа</h3>
+      <h4>Планировщик загрузки команды</h4>
+      <p>Задайте помощнику сроки заказов, графики и навыки сотрудников. Он предложит, как разделить работу.</p>
+      <p><strong>Ещё 1 заказ без сверхурочных</strong>У 3 сотрудников в сумме свободно 40 часов. Вы можете принять заказ на эту неделю и сразу назвать клиенту срок.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/team.svg" alt="План загрузки на неделю со свободными часами 3 сотрудников" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Маркетинг</h3>
+      <h4>SEO-статьи на основе ваших кейсов</h4>
+      <p>Настройте агента, который подбирает темы по поисковым запросам и готовит 2 черновика в неделю.</p>
+      <p><strong>Регулярные публикации без найма копирайтера</strong>На статью уходит 3 часа, на правку черновика — 1 час. На 8 статьях вы экономите 16 часов.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/seo.svg" alt="Статья о доставке сборных грузов и график переходов из поиска" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Продажи</h3>
+      <h4>Своя CRM с рассылкой предложений</h4>
+      <p>Задайте, кому и когда отправлять предложения. Настройте CRM так, чтобы каждый ответ сразу попадал к менеджеру.</p>
+      <p><strong>Меньше расходов на подписки</strong>Если CRM заменяет сервис рассылок за 3 000 ₽ в месяц, за год вы экономите 36 000 ₽ на подписке.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/crm.svg" alt="Доска CRM с предложениями, ответами клиентов и назначенными встречами" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Личное время руководителя</h3>
+      <h4>Утренний отчёт без ручной сборки</h4>
+      <p>Выберите показатели для агента. К 9:00 он соберёт сводку из CRM и таблиц и выделит вопросы, которые требуют вашего решения.</p>
+      <p><strong>Утро начинается с решений</strong>Собрать отчёт вручную — 40 минут. Проверить готовый — 10. За 20 рабочих дней освобождается 10 часов.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/brief.svg" alt="Утренняя сводка с графиком заявок и вопросом о замене поставщика" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Прибыльность проектов</h3>
+      <h4>Контроль затрат по проектам</h4>
+      <p>Поручите помощнику сверять часы команды со сметой и предупреждать, когда расходы опережают ход работ.</p>
+      <p><strong>Вы замечаете риск перерасхода до сдачи проекта</strong>Из 100 часов уже потрачено 80, а проект готов на 50 %. Пора выяснить причину и обсудить с клиентом объём работ.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/budget.svg" alt="Сопоставление готовности проекта и потраченных часов" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Закупки</h3>
+      <h4>Прогноз запасов</h4>
+      <p>Настройте помощника на ежедневную сверку остатков, расхода материалов и сроков поставки.</p>
+      <p><strong>Отгрузки без простоев</strong>Упаковки хватит на 6 дней, поставка придёт через 9. Чтобы не останавливать отгрузки на 3 дня, достаточно докупить 300 коробок.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/stock.svg" alt="График остатков упаковки до следующей поставки" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Повторные продажи</h3>
+      <h4>Продление договоров</h4>
+      <p>Укажите, за сколько дней до окончания договора агенту подготовить предложение и напомнить менеджеру о звонке.</p>
+      <p><strong>Вы видите, какая выручка под угрозой</strong>2 клиента ещё не получили предложение. Продлив договоры по 15 000 ₽ каждый, вы сохраните 30 000 ₽ ежемесячной выручки.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/contracts.svg" alt="Диаграмма продлений и выручка по 2 договорам под угрозой" width="720" height="510" decoding="async">
+  </article>
+  <article>
+    <div class="effect-copy">
+      <h3>Клиентский сервис</h3>
+      <h4>Анализ причин возвратов</h4>
+      <p>Поручите нейросети разобрать обращения покупателей и найти частые причины возвратов по каждому товару.</p>
+      <p><strong>Меньше расходов на обратную доставку</strong>В 12 из 20 случаев не подошёл размер. Если уточнить размерную сетку и избежать 6 возвратов по 500 ₽, экономия составит 3 000 ₽.</p>
+    </div>
+    <img class="effect-screen" src="/practicum-solutions/returns.svg" alt="Распределение возвратов по размеру, цвету и повреждениям" width="720" height="510" decoding="async">
+  </article>
 </div>
 </div></section>
 
